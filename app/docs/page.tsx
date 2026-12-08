@@ -80,6 +80,26 @@ export default function DocsPage() {
               </p>
             </header>
 
+            <aside className="rounded-lg border bg-muted/40 p-4 text-sm leading-relaxed">
+              <p className="font-semibold">New to micro-frontends?</p>
+              <p className="mt-1 text-muted-foreground">
+                Buffet is the running example in <span className="font-medium text-foreground">Micro-Frontends with Next.js</span>, a
+                free book written one chapter at a time. Start with{" "}
+                <a href="https://kadhar.dev/blog/when-micro-frontends-are-worth-it" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  when micro-frontends are worth it
+                </a>{" "}
+                and{" "}
+                <a href="https://kadhar.dev/blog/micro-frontends-host-remotes-shared-packages" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  host, remotes and shared packages
+                </a>
+                , or{" "}
+                <a href="https://kadhar.dev/newsletter" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  get new chapters by email
+                </a>
+                .
+              </p>
+            </aside>
+
             <Section id="getting-started" title="Getting started">
               <p className={p}>You need a recent Node.js LTS release and npm.</p>
               <CopyCommand command="git clone https://github.com/kadharmfn/buffet.git && cd buffet && npm install && npm run dev" />
