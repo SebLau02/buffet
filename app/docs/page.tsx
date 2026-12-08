@@ -16,6 +16,7 @@ const SECTIONS = [
   { id: "shared-ui", label: "@buffet/shared-ui" },
   { id: "shared-utils", label: "@buffet/shared-utils" },
   { id: "events", label: "Events" },
+  { id: "theming", label: "Theming" },
   { id: "status", label: "Project status" },
   { id: "contributing", label: "Contributing" },
 ]
@@ -226,6 +227,47 @@ export default function RootLayout({ children }) {
               <Code>{`window.addEventListener("buffet:auth-change", (event) => {
   console.log("Signed in as", event.detail.user?.name)
 })`}</Code>
+            </Section>
+
+            <Section id="theming" title="Theming">
+              <p className={p}>
+                The host defines its theme as CSS custom properties in <span className={ic}>app/globals.css</span>. Because
+                custom properties inherit across Shadow DOM boundaries, remotes built with any framework can use them to
+                match the host automatically. Dark mode works by toggling the <span className={ic}>dark</span> class on{" "}
+                <span className={ic}>&lt;html&gt;</span>, which swaps the variable values—no extra JavaScript is needed
+                in a remote.
+              </p>
+              <div className="overflow-hidden rounded-lg border">
+                <table className="w-full text-sm">
+                  <tbody className="divide-y">
+                    {[
+                      ["--background / --foreground", "Page background and default text color"],
+                      ["--card / --card-foreground", "Card surfaces and text inside cards"],
+                      ["--popover / --popover-foreground", "Popover, dropdown and tooltip surfaces"],
+                      ["--primary / --primary-foreground", "Primary buttons, links and emphasis"],
+                      ["--secondary / --secondary-foreground", "Secondary surfaces and controls"],
+                      ["--muted / --muted-foreground", "Subtle backgrounds and subdued text"],
+                      ["--accent / --accent-foreground", "Hovered or highlighted items"],
+                      ["--destructive / --destructive-foreground", "Destructive actions and error states"],
+                      ["--border / --input / --ring", "Default borders, form inputs and focus rings"],
+                      ["--radius", "Base border radius (0.625rem by default)"],
+                      ["--chart-1 … --chart-5", "Palette for chart series"],
+                      ["--sidebar / --sidebar-*", "Sidebar surface, text, accents, border and focus ring"],
+                    ].map(([variable, purpose]) => (
+                      <tr key={variable}>
+                        <td className="whitespace-nowrap px-4 py-2.5 font-mono text-xs font-semibold">{variable}</td>
+                        <td className="px-4 py-2.5 text-muted-foreground">{purpose}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <Code>{`.remote-card {
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}`}</Code>
             </Section>
 
             <Section id="status" title="Project status">
