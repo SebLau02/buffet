@@ -154,7 +154,7 @@ export default function DashboardPage() {
                   <Line
                     type="monotone"
                     dataKey="revenue"
-                    stroke="hsl(var(--primary))"
+                    stroke="var(--primary)"
                     strokeWidth={2}
                     dot={{ fill: "hsl(var(--primary))", r: 4 }}
                   />
