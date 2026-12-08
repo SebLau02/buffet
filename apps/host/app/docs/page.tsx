@@ -96,6 +96,10 @@ export default function DocsPage() {
                 <a href="https://kadhar.dev/blog/micro-frontends-monorepo-turborepo" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                   setting up the monorepo
                 </a>
+                , see how the dashboard loads in{" "}
+                <a href="https://kadhar.dev/blog/micro-frontends-load-remote-at-runtime" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  loading a remote at runtime
+                </a>
                 , or{" "}
                 <a href="https://kadhar.dev/newsletter" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                   get new chapters by email
