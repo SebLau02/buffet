@@ -225,27 +225,17 @@ export default {
 
 ---
 
-## 🛠️ CLI Commands
+## 🛠️ Commands
 
 ```bash
-# Create a new micro-app
-npx buffet create my-app
-
-# Add a remote to host
-npx buffet add-remote dashboard --url http://localhost:3001
-
-# Build all applications
-npm run build
-
-# Build specific app
-npm run build:dashboard
-
-# Run tests
-npm test
-
-# Lint all apps
-npm run lint
+npm run dev             # build the shared packages, then start the host on :3000
+npm run build           # production build (builds the packages first)
+npm start               # serve the production build
+npm run build:packages  # build only the shared packages
+npm run typecheck       # type-check every package
 ```
+
+A `buffet` CLI for scaffolding micro-apps is in progress in `tools/cli` and isn't published yet.
 
 ---
 
