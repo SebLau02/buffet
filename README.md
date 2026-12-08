@@ -324,8 +324,8 @@ This project is licensed under the MIT License - see the [LICENSE](./LICENSE) fi
 
 ## 🔗 Links
 
-- [Documentation](https://buffet-docs.example.com)
-- [Demo](https://buffet-demo.example.com)
+- [Documentation](./docs/)
+- [Demo](https://buffet.kadhar.dev)
 - [GitHub](https://github.com/kadharmfn/buffet)
 - [Discord Community](https://discord.gg/buffet)
 - [Twitter](https://twitter.com/buffet_mfe)
