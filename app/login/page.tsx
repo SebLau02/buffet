@@ -60,7 +60,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 mb-4">
-            <Image src="/buffet-logo.jpg" alt="Buffet" width={48} height={48} className="rounded-lg" />
+            <Image src="/buffet-logo.svg" alt="Buffet" width={48} height={48} />
             <span className="font-bold text-2xl">Buffet</span>
           </Link>
           <p className="text-muted-foreground">Sign in to access all micro-apps</p>

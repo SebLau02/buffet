@@ -18,7 +18,7 @@ export function AppShell({ children }: AppShellProps) {
         <div className="container flex h-16 items-center justify-between">
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center gap-2">
-              <Image src="/buffet-logo.jpg" alt="Buffet" width={32} height={32} className="rounded-lg" />
+              <Image src="/buffet-logo.svg" alt="Buffet" width={32} height={32} />
               <span className="font-bold text-xl">Buffet</span>
             </Link>
             <Navigation />
@@ -36,7 +36,7 @@ export function AppShell({ children }: AppShellProps) {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div className="space-y-3">
               <div className="flex items-center gap-2">
-                <Image src="/buffet-logo.jpg" alt="Buffet" width={24} height={24} className="rounded" />
+                <Image src="/buffet-logo.svg" alt="Buffet" width={24} height={24} />
                 <span className="font-bold">Buffet</span>
               </div>
               <p className="text-sm text-muted-foreground">
@@ -105,7 +105,7 @@ export function AppShell({ children }: AppShellProps) {
             </div>
           </div>
           <div className="mt-8 pt-8 border-t text-center text-sm text-muted-foreground">
-            <p>© 2025 Buffet. Open source under MIT License.</p>
+            <p>© {new Date().getFullYear()} Buffet. Open source under MIT License.</p>
           </div>
         </div>
       </footer>

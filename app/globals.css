@@ -4,6 +4,14 @@
 /* The shared packages use Tailwind classes too. */
 @source '../packages/*/src';
 
+/* Tailwind v4's container no longer centres or pads by default. */
+@utility container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
