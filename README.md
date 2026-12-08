@@ -29,6 +29,17 @@ Buffet is a production-ready microfront-end architecture framework that enables 
 
 ---
 
+## 📖 Learn the architecture
+
+Buffet is the running example in **Micro-Frontends with Next.js**, a free book being written in the open, one chapter at a time:
+
+1. [When micro-frontends are worth it (and when they're not)](https://kadhar.dev/blog/when-micro-frontends-are-worth-it)
+2. [Host, remotes and shared packages: the anatomy of a micro-frontend app](https://kadhar.dev/blog/micro-frontends-host-remotes-shared-packages)
+
+New chapters by email: [kadhar.dev/newsletter](https://kadhar.dev/newsletter)
+
+---
+
 ## 🏛️ Architecture Overview
 
 Buffet uses a **Host-Remote** pattern where:
