@@ -45,7 +45,7 @@ Common code shared across all apps:
 
 ## Architecture Diagram
 
-\`\`\`
+```
 ┌─────────────────────────────────────────────────────────┐
 │                    Browser Window                        │
 │                                                          │
@@ -77,7 +77,7 @@ Common code shared across all apps:
 │  - Utils         │      │  - Blog          │
 │  - Types         │      │                  │
 └──────────────────┘      └──────────────────┘
-\`\`\`
+```
 
 ## Communication Patterns
 
@@ -85,7 +85,7 @@ Common code shared across all apps:
 
 Apps communicate via shared state:
 
-\`\`\`typescript
+```typescript
 // In any micro-app
 import { useSharedState } from '@buffet/core'
 
@@ -94,7 +94,7 @@ function MyComponent() {
   
   return <div>Items: {cart.length}</div>
 }
-\`\`\`
+```
 
 **Implementation**: Custom events + React Context
 
@@ -102,7 +102,7 @@ function MyComponent() {
 
 Navigate between micro-apps:
 
-\`\`\`typescript
+```typescript
 import { useBuffetRouter } from '@buffet/core'
 
 function Navigation() {
@@ -114,7 +114,7 @@ function Navigation() {
     </button>
   )
 }
-\`\`\`
+```
 
 **Implementation**: Next.js router + event broadcasting
 
@@ -122,7 +122,7 @@ function Navigation() {
 
 Single authentication context:
 
-\`\`\`typescript
+```typescript
 import { useAuth } from '@buffet/core'
 
 function ProtectedPage() {
@@ -131,7 +131,7 @@ function ProtectedPage() {
   if (!isAuthenticated) return <LoginPage />
   return <Dashboard user={user} />
 }
-\`\`\`
+```
 
 **Implementation**: Shared auth provider + localStorage
 
@@ -148,23 +148,23 @@ function ProtectedPage() {
 
 Remote apps use React.lazy:
 
-\`\`\`typescript
+```typescript
 const DashboardApp = lazy(() => 
   import('dashboard/App')
 )
-\`\`\`
+```
 
 ### 3. Error Boundaries
 
 Each remote has an error boundary:
 
-\`\`\`typescript
+```typescript
 <RemoteAppBoundary name="dashboard">
   <Suspense fallback={<Loading />}>
     <DashboardApp />
   </Suspense>
 </RemoteAppBoundary>
-\`\`\`
+```
 
 ## Dependency Management
 
@@ -172,7 +172,7 @@ Each remote has an error boundary:
 
 Common dependencies are shared:
 
-\`\`\`typescript
+```typescript
 {
   shared: {
     react: { singleton: true },
@@ -180,7 +180,7 @@ Common dependencies are shared:
     next: { singleton: true }
   }
 }
-\`\`\`
+```
 
 ### Version Conflicts
 
@@ -200,43 +200,43 @@ Each micro-app is a separate bundle:
 
 ### 2. Caching Strategy
 
-\`\`\`
+```
 Host App (cached long-term)
   ↓
 Remote Manifests (cached short-term)
   ↓
 Remote Bundles (cached with hash)
-\`\`\`
+```
 
 ### 3. Preloading
 
 Critical remotes can be preloaded:
 
-\`\`\`typescript
+```typescript
 <link rel="preload" href="dashboard/app.js" as="script" />
-\`\`\`
+```
 
 ## Deployment Architecture
 
 ### Development
 
-\`\`\`
+```
 localhost:3000 (Host)
   ↓ loads from
 localhost:3001 (Dashboard)
 localhost:3002 (Shop)
 localhost:3003 (Blog)
-\`\`\`
+```
 
 ### Production
 
-\`\`\`
+```
 app.example.com (Host)
   ↓ loads from
 dashboard.example.com
 shop.example.com
 blog.example.com
-\`\`\`
+```
 
 Each can be deployed independently to Vercel, AWS, etc.
 
@@ -246,7 +246,7 @@ Each can be deployed independently to Vercel, AWS, etc.
 
 Remote apps must allow host origin:
 
-\`\`\`typescript
+```typescript
 // next.config.js
 headers: [
   {
@@ -256,14 +256,14 @@ headers: [
     ]
   }
 ]
-\`\`\`
+```
 
 ### 2. Content Security Policy
 
-\`\`\`typescript
+```typescript
 Content-Security-Policy: 
   script-src 'self' dashboard.example.com shop.example.com;
-\`\`\`
+```
 
 ### 3. Authentication
 
@@ -277,12 +277,12 @@ Content-Security-Policy:
 
 Each remote exposes `/health`:
 
-\`\`\`typescript
+```typescript
 // app/health/route.ts
 export async function GET() {
   return Response.json({ status: 'healthy' })
 }
-\`\`\`
+```
 
 ### 2. Performance Metrics
 
@@ -296,12 +296,12 @@ Track:
 
 Errors are isolated and reported:
 
-\`\`\`typescript
+```typescript
 window.addEventListener('buffet:remote-error', (e) => {
   // Send to monitoring service
   console.error('Remote error:', e.detail)
 })
-\`\`\`
+```
 
 ## Best Practices
 
@@ -319,4 +319,4 @@ window.addEventListener('buffet:remote-error', (e) => {
 - [API Reference](./api-reference.md)
 - [Best Practices](./best-practices.md)
 - [Troubleshooting](./troubleshooting.md)
-\`\`\`
+```

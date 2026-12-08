@@ -4,7 +4,7 @@ import { Home, LayoutDashboard, ShoppingBag, FileText, Menu, X } from "lucide-re
 import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { cn } from "@/lib/utils"
+import { cn } from "../lib/cn"
 
 const navItems = [
   { href: "/", label: "Home", icon: Home },

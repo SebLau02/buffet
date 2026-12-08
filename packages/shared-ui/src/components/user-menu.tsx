@@ -1,24 +1,40 @@
 "use client"
 
+import { useEffect, useRef, useState } from "react"
 import { User, LogOut, Settings, Moon, Sun, Monitor } from "lucide-react"
 import { useAuth } from "@buffet/core"
 import { useTheme } from "./theme-provider"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { cn } from "../lib/cn"
 
+const THEMES = [
+  { value: "light", label: "Light", Icon: Sun },
+  { value: "dark", label: "Dark", Icon: Moon },
+  { value: "system", label: "System", Icon: Monitor },
+] as const
+
+/**
+ * Avatar button with a small account menu. Self-contained (no UI library), so every
+ * micro-app gets the same menu without sharing component code from the host.
+ */
 export function UserMenu() {
   const { user, isAuthenticated, logout } = useAuth()
   const { theme, setTheme } = useTheme()
+  const [open, setOpen] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onClick = (event: MouseEvent) => {
+      if (!menuRef.current?.contains(event.target as Node)) setOpen(false)
+    }
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false)
+    document.addEventListener("mousedown", onClick)
+    document.addEventListener("keydown", onKey)
+    return () => {
+      document.removeEventListener("mousedown", onClick)
+      document.removeEventListener("keydown", onKey)
+    }
+  }, [open])
 
   if (!isAuthenticated || !user) {
     return (
@@ -31,62 +47,68 @@ export function UserMenu() {
     )
   }
 
+  const item = "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-muted transition-colors"
+
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger className="focus:outline-none">
-        <Avatar className="w-9 h-9 cursor-pointer ring-2 ring-transparent hover:ring-primary/20 transition-all">
-          <AvatarImage src={user.avatar || "/placeholder.svg"} alt={user.name} />
-          <AvatarFallback>{user.name.charAt(0).toUpperCase()}</AvatarFallback>
-        </Avatar>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuLabel>
-          <div className="flex flex-col gap-1">
-            <p className="font-medium">{user.name}</p>
+    <div ref={menuRef} className="relative">
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label="Account menu"
+        onClick={() => setOpen((value) => !value)}
+        className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-muted text-sm font-medium ring-2 ring-transparent hover:ring-primary/20 transition-all"
+      >
+        {user.avatar ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={user.avatar} alt={user.name} className="h-full w-full object-cover" />
+        ) : (
+          user.name.charAt(0).toUpperCase()
+        )}
+      </button>
+
+      {open && (
+        <div role="menu" className="absolute right-0 z-50 mt-2 w-56 rounded-lg border bg-background p-1 shadow-lg">
+          <div className="px-2 py-1.5">
+            <p className="text-sm font-medium">{user.name}</p>
             <p className="text-xs text-muted-foreground">{user.email}</p>
           </div>
-        </DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem>
-          <User className="w-4 h-4 mr-2" />
-          Profile
-        </DropdownMenuItem>
-        <DropdownMenuItem>
-          <Settings className="w-4 h-4 mr-2" />
-          Settings
-        </DropdownMenuItem>
-        <DropdownMenuSub>
-          <DropdownMenuSubTrigger>
-            {theme === "light" ? (
-              <Sun className="w-4 h-4 mr-2" />
-            ) : theme === "dark" ? (
-              <Moon className="w-4 h-4 mr-2" />
-            ) : (
-              <Monitor className="w-4 h-4 mr-2" />
-            )}
-            Theme
-          </DropdownMenuSubTrigger>
-          <DropdownMenuSubContent>
-            <DropdownMenuItem onClick={() => setTheme("light")}>
-              <Sun className="w-4 h-4 mr-2" />
-              Light
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setTheme("dark")}>
-              <Moon className="w-4 h-4 mr-2" />
-              Dark
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setTheme("system")}>
-              <Monitor className="w-4 h-4 mr-2" />
-              System
-            </DropdownMenuItem>
-          </DropdownMenuSubContent>
-        </DropdownMenuSub>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={() => logout()} className="text-destructive focus:text-destructive">
-          <LogOut className="w-4 h-4 mr-2" />
-          Log Out
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+          <div className="my-1 h-px bg-border" />
+          <button type="button" role="menuitem" className={item}>
+            <User className="h-4 w-4" />
+            Profile
+          </button>
+          <button type="button" role="menuitem" className={item}>
+            <Settings className="h-4 w-4" />
+            Settings
+          </button>
+          <div className="my-1 h-px bg-border" />
+          <p className="px-2 pt-1 text-xs text-muted-foreground">Theme</p>
+          <div className="flex gap-1 p-1">
+            {THEMES.map(({ value, label, Icon }) => (
+              <button
+                key={value}
+                type="button"
+                role="menuitemradio"
+                aria-checked={theme === value}
+                onClick={() => setTheme(value)}
+                className={cn(
+                  "flex flex-1 flex-col items-center gap-1 rounded-md py-1.5 text-xs transition-colors",
+                  theme === value ? "bg-muted font-medium" : "text-muted-foreground hover:bg-muted",
+                )}
+              >
+                <Icon className="h-4 w-4" />
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="my-1 h-px bg-border" />
+          <button type="button" role="menuitem" onClick={() => logout()} className={cn(item, "text-destructive")}>
+            <LogOut className="h-4 w-4" />
+            Log Out
+          </button>
+        </div>
+      )}
+    </div>
   )
 }

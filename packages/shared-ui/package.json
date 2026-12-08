@@ -18,17 +18,17 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0",
     "next": "^15.0.0"
   },
   "dependencies": {
-    "@buffet/core": "workspace:*",
+    "@buffet/core": "*",
     "lucide-react": "^0.460.0"
   },
   "devDependencies": {
-    "@types/react": "^18.3.0",
-    "@types/react-dom": "^18.3.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
     "typescript": "^5.6.0"
   }
 }

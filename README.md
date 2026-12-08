@@ -37,7 +37,7 @@ Buffet uses a **Host-Remote** pattern where:
 - **Remote Applications** - Independent micro-apps that can be loaded dynamically
 - **Shared Libraries** - Common utilities, components, and configurations
 
-\`\`\`
+```
 ┌─────────────────────────────────────────────────────────┐
 │                    Host Application                      │
 │  ┌─────────────────────────────────────────────────┐   │
@@ -53,7 +53,7 @@ Buffet uses a **Host-Remote** pattern where:
 │  │         Shared: Auth, UI, Utils, State          │   │
 │  └─────────────────────────────────────────────────┘   │
 └─────────────────────────────────────────────────────────┘
-\`\`\`
+```
 
 ---
 
@@ -61,48 +61,44 @@ Buffet uses a **Host-Remote** pattern where:
 
 ### Prerequisites
 
-- Node.js 18+ 
-- npm, yarn, or pnpm
+- A recent Node.js LTS release and npm
 - Basic knowledge of Next.js and React
 
-### Installation
+### Run the demo
 
-\`\`\`bash
-# Clone the repository
+```bash
 git clone https://github.com/kadharmfn/buffet.git
 cd buffet
-
-# Install dependencies
 npm install
-
-# Start all applications in development mode
 npm run dev
+```
 
-# Or start individual apps
-npm run dev:host      # Host application (port 3000)
-npm run dev:dashboard # Dashboard remote (port 3001)
-npm run dev:shop      # Shop remote (port 3002)
-npm run dev:blog      # Blog remote (port 3003)
-\`\`\`
+Open http://localhost:3000. `npm run dev` builds the shared packages first, then starts the demo host. Sign in on `/login` with any email and password (auth is mocked in the browser) to see the shared auth, state and user menu across the Dashboard, Shop and Blog sections.
+
+`npm run build` and `npm start` work the same way for a production build.
+
+### Project status
+
+What works today is a **single Next.js host** (the root of this repo) that uses the shared packages: shared auth, shared state, routing helpers and a shared app shell. The Dashboard, Shop and Blog sections are pages in that host.
+
+The **independently deployed remotes** in `apps/` are scaffolding: each has a `package.json` but no code yet. Turning one into a real remote that the host loads at runtime is the most useful contribution right now; see the [open issues](https://github.com/kadharmfn/buffet/issues).
 
 ### Project Structure
 
-\`\`\`
+```
 buffet/
-├── apps/
-│   ├── host/              # Main host application
-│   ├── dashboard/         # Dashboard micro-app
-│   ├── shop/              # E-commerce micro-app
-│   └── blog/              # Blog micro-app
-├── packages/
-│   ├── shared-ui/         # Shared component library
-│   ├── shared-utils/      # Common utilities
-│   ├── shared-types/      # TypeScript definitions
-│   └── buffet-core/       # Core framework logic
+├── app/                   # The demo host (Next.js App Router): dashboard, shop, blog, login
+├── components/            # UI components used by the host
+├── packages/              # Shared packages, linked with npm workspaces
+│   ├── buffet-core/       # Remote loading, shared state, routing, auth, monitoring
+│   ├── shared-ui/         # App shell, navigation, user menu, theme
+│   ├── shared-utils/      # API, formatting and validation helpers
+│   └── shared-types/      # TypeScript definitions
+├── apps/                  # Scaffolding for independently deployed remotes (no code yet)
 ├── docs/                  # Documentation
-├── examples/              # Example implementations
-└── tools/                 # CLI and dev tools
-\`\`\`
+├── tools/cli/             # CLI (work in progress)
+└── buffet.config.ts       # Remote app configuration
+```
 
 ---
 
@@ -112,7 +108,7 @@ buffet/
 
 Buffet uses Next.js dynamic imports to load remote applications on-demand:
 
-\`\`\`typescript
+```typescript
 import { loadRemoteApp } from '@buffet/core'
 
 const DashboardApp = loadRemoteApp({
@@ -120,26 +116,26 @@ const DashboardApp = loadRemoteApp({
   url: process.env.DASHBOARD_URL,
   fallback: <LoadingSpinner />
 })
-\`\`\`
+```
 
 ### 2. Shared State Management
 
 Use the built-in state bridge to share data between micro-apps:
 
-\`\`\`typescript
+```typescript
 import { useSharedState } from '@buffet/core'
 
 function MyComponent() {
   const [user, setUser] = useSharedState('user')
   return <div>Welcome, {user.name}</div>
 }
-\`\`\`
+```
 
 ### 3. Cross-App Navigation
 
 Navigate between micro-apps seamlessly:
 
-\`\`\`typescript
+```typescript
 import { useBuffetRouter } from '@buffet/core'
 
 function Navigation() {
@@ -152,13 +148,13 @@ function Navigation() {
     </nav>
   )
 }
-\`\`\`
+```
 
 ### 4. Shared Authentication
 
 Single authentication context across all apps:
 
-\`\`\`typescript
+```typescript
 import { useAuth } from '@buffet/core'
 
 function ProtectedRoute({ children }) {
@@ -167,7 +163,7 @@ function ProtectedRoute({ children }) {
   if (!isAuthenticated) return <LoginPage />
   return children
 }
-\`\`\`
+```
 
 ---
 
@@ -188,7 +184,7 @@ All micro-apps share the same design tokens for consistency.
 
 ### Host Configuration
 
-\`\`\`typescript
+```typescript
 // apps/host/buffet.config.ts
 export default {
   remotes: {
@@ -208,11 +204,11 @@ export default {
     'react-dom': { singleton: true }
   }
 }
-\`\`\`
+```
 
 ### Remote Configuration
 
-\`\`\`typescript
+```typescript
 // apps/dashboard/buffet.config.ts
 export default {
   name: 'dashboard',
@@ -225,13 +221,13 @@ export default {
     'react-dom': { singleton: true }
   }
 }
-\`\`\`
+```
 
 ---
 
 ## 🛠️ CLI Commands
 
-\`\`\`bash
+```bash
 # Create a new micro-app
 npx buffet create my-app
 
@@ -249,7 +245,7 @@ npm test
 
 # Lint all apps
 npm run lint
-\`\`\`
+```
 
 ---
 
@@ -268,7 +264,7 @@ Buffet includes built-in tools for monitoring:
 
 ### Vercel Deployment (Recommended)
 
-\`\`\`bash
+```bash
 # Deploy host application
 cd apps/host
 vercel deploy --prod
@@ -276,11 +272,11 @@ vercel deploy --prod
 # Deploy remote applications
 cd apps/dashboard
 vercel deploy --prod
-\`\`\`
+```
 
 ### Environment Variables
 
-\`\`\`env
+```env
 # Host Application
 NEXT_PUBLIC_DASHBOARD_URL=https://dashboard.example.com
 NEXT_PUBLIC_SHOP_URL=https://shop.example.com
@@ -288,25 +284,13 @@ NEXT_PUBLIC_BLOG_URL=https://blog.example.com
 
 # Shared
 NEXT_PUBLIC_API_URL=https://api.example.com
-\`\`\`
+```
 
 ---
 
 ## 🧪 Testing
 
-\`\`\`bash
-# Unit tests
-npm run test:unit
-
-# Integration tests
-npm run test:integration
-
-# E2E tests
-npm run test:e2e
-
-# Test specific app
-npm run test:dashboard
-\`\`\`
+There are no automated tests yet. Adding a test setup for the shared packages is a good first contribution.
 
 ---
 
