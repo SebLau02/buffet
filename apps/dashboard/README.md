@@ -1,5 +1,7 @@
 # Dashboard remote
 
+Explained step by step in [Loading a remote at runtime](https://kadhar.dev/blog/micro-frontends-load-remote-at-runtime).
+
 The Buffet dashboard as a **remote**: it's built and deployed on its own, and the host (`apps/host`) loads it from its own URL at runtime.
 
 ```bash
