@@ -35,15 +35,15 @@ const config: BuffetConfig = {
   shared: {
     react: {
       singleton: true,
-      requiredVersion: "^18.0.0",
+      requiredVersion: "^19.0.0",
     },
     "react-dom": {
       singleton: true,
-      requiredVersion: "^18.0.0",
+      requiredVersion: "^19.0.0",
     },
     next: {
       singleton: true,
-      requiredVersion: "^15.0.0",
+      requiredVersion: "^16.0.0",
     },
   },
   monitoring: {
