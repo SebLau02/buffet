@@ -23,18 +23,25 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const root = window.document.documentElement
-    root.classList.remove("light", "dark")
+    localStorage.setItem("buffet:theme", theme)
 
-    if (theme === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
-      root.classList.add(systemTheme)
-      setResolvedTheme(systemTheme)
-    } else {
-      root.classList.add(theme)
-      setResolvedTheme(theme)
+    const applyTheme = (nextTheme: "light" | "dark") => {
+      root.classList.remove("light", "dark")
+      root.classList.add(nextTheme)
+      setResolvedTheme(nextTheme)
     }
 
-    localStorage.setItem("buffet:theme", theme)
+    if (theme !== "system") {
+      applyTheme(theme)
+      return
+    }
+
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)")
+    const syncSystemTheme = () => applyTheme(mediaQuery.matches ? "dark" : "light")
+
+    syncSystemTheme()
+    mediaQuery.addEventListener("change", syncSystemTheme)
+    return () => mediaQuery.removeEventListener("change", syncSystemTheme)
   }, [theme])
 
   return <ThemeContext.Provider value={{ theme, setTheme, resolvedTheme }}>{children}</ThemeContext.Provider>
