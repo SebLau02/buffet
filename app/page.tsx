@@ -1,5 +1,46 @@
-import { AppShell } from "@buffet/shared-ui"
-import { ArrowRight, Boxes, Zap, Shield, Code, Gauge, Users } from "lucide-react"
+import { AppShell, BUFFET_LINKS } from "@buffet/shared-ui"
+import { ArrowRight, BookOpen, Boxes, FileText, Gauge, KeyRound, Layers, LayoutTemplate, ShieldCheck, ShoppingBag, Workflow, Zap } from "lucide-react"
+import { Github } from "@/components/github-icon"
+import { CopyCommand } from "@/components/copy-command"
+
+const FEATURES = [
+  {
+    icon: KeyRound,
+    title: "Shared sign-in",
+    description: "One AuthProvider and useAuth() for every app. The demo uses mock auth; swap in your own provider.",
+    status: "Works today",
+  },
+  {
+    icon: Workflow,
+    title: "Shared state",
+    description: "useSharedState() keeps values in sync across apps and broadcasts each change as a buffet:state-change event.",
+    status: "Works today",
+  },
+  {
+    icon: LayoutTemplate,
+    title: "One consistent shell",
+    description: "Header, navigation, account menu and theme come from @buffet/shared-ui, so every app looks like one product.",
+    status: "Works today",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Failure isolation",
+    description: "RemoteAppBoundary catches an app that crashes and offers a retry, instead of taking the whole page down.",
+    status: "Works today",
+  },
+  {
+    icon: Zap,
+    title: "Runtime loading",
+    description: "loadRemoteApp() loads an app from its own URL at runtime. Wiring the example apps to deploy separately is next.",
+    status: "In progress",
+  },
+  {
+    icon: Layers,
+    title: "Monorepo tooling",
+    description: "npm workspaces and Turborepo. The shared packages build automatically before dev and build.",
+    status: "Works today",
+  },
+] as const
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import Link from "next/link"
@@ -8,12 +49,12 @@ export default function HomePage() {
   return (
     <AppShell>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-background to-muted/20 py-20 md:py-32">
+      <section className="relative overflow-hidden bg-gradient-to-b from-background to-muted/30 py-20 md:py-28">
         <div className="container relative z-10">
           <div className="mx-auto max-w-4xl text-center">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
-              <Boxes className="w-4 h-4" />
-              Open Source Microfront-end Framework
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border bg-background/70 px-4 py-1.5 text-sm font-medium text-muted-foreground backdrop-blur">
+              <Boxes className="w-4 h-4 text-primary" />
+              Open source · MIT · Early preview
             </div>
             <h1 className="mb-6 text-5xl md:text-7xl font-bold tracking-tight text-balance">
               Build Scalable Apps with{" "}
@@ -21,102 +62,72 @@ export default function HomePage() {
                 Microfront-ends
               </span>
             </h1>
-            <p className="mb-8 text-xl text-muted-foreground text-balance leading-relaxed">
-              Buffet is a delightful microfront-end architecture framework for Next.js. Compose independent applications
-              into a unified experience with shared state, routing, and authentication.
+            <p className="mx-auto mb-8 max-w-2xl text-lg md:text-xl text-muted-foreground text-balance leading-relaxed">
+              Buffet is a microfront-end framework for Next.js. Serve independent apps as one product, with shared
+              sign-in, shared state and one consistent shell.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/dashboard">
-                <Button size="lg" className="gap-2">
-                  View Demo
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Button size="lg" className="gap-2" asChild>
+                <Link href="/docs">
+                  Get started
                   <ArrowRight className="w-4 h-4" />
-                </Button>
-              </Link>
+                </Link>
+              </Button>
               <Button size="lg" variant="outline" asChild>
-                <a href="https://github.com/yourusername/buffet" target="_blank" rel="noopener noreferrer">
-                  <Code className="w-4 h-4 mr-2" />
+                <a href={BUFFET_LINKS.repo} target="_blank" rel="noopener noreferrer">
+                  <Github className="w-4 h-4 mr-2" />
                   View on GitHub
                 </a>
               </Button>
             </div>
+            <div className="mx-auto mt-10 max-w-xl">
+              <CopyCommand command="git clone https://github.com/kadharmfn/buffet.git && cd buffet && npm install && npm run dev" />
+            </div>
           </div>
         </div>
-        {/* Decorative gradient */}
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(45%_35%_at_50%_50%,hsl(var(--primary)/0.1),transparent)]" />
+        {/* Decorative glow, drawn from the theme's primary colour */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_40%_at_50%_45%,color-mix(in_oklch,var(--primary)_12%,transparent),transparent)]" />
       </section>
 
       {/* Features Section */}
-      <section className="py-20 md:py-32">
+      <section id="features" className="scroll-mt-20 py-20 md:py-28">
         <div className="container">
-          <div className="mx-auto max-w-2xl text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-balance">Everything you need</h2>
+          <div className="mx-auto max-w-2xl text-center mb-14">
+            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-balance">What&apos;s in the box</h2>
             <p className="text-lg text-muted-foreground text-balance">
-              Built with modern best practices and production-ready features
+              What works today, and what&apos;s being built next.
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <Card>
-              <CardHeader>
-                <Boxes className="w-10 h-10 mb-2 text-primary" />
-                <CardTitle>Independent Deployment</CardTitle>
-                <CardDescription>
-                  Deploy micro-apps independently without affecting others. True team autonomy.
-                </CardDescription>
-              </CardHeader>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <Zap className="w-10 h-10 mb-2 text-primary" />
-                <CardTitle>Runtime Integration</CardTitle>
-                <CardDescription>
-                  Compose applications at runtime with lazy loading and intelligent caching.
-                </CardDescription>
-              </CardHeader>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <Shield className="w-10 h-10 mb-2 text-primary" />
-                <CardTitle>Unified Authentication</CardTitle>
-                <CardDescription>Single sign-on across all applications with shared auth context.</CardDescription>
-              </CardHeader>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <Code className="w-10 h-10 mb-2 text-primary" />
-                <CardTitle>Shared Design System</CardTitle>
-                <CardDescription>Consistent UI/UX with shared components, themes, and utilities.</CardDescription>
-              </CardHeader>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <Gauge className="w-10 h-10 mb-2 text-primary" />
-                <CardTitle>Performance Optimized</CardTitle>
-                <CardDescription>
-                  Smart code splitting, lazy loading, and built-in performance monitoring.
-                </CardDescription>
-              </CardHeader>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <Users className="w-10 h-10 mb-2 text-primary" />
-                <CardTitle>Developer Experience</CardTitle>
-                <CardDescription>
-                  CLI tools, hot reload, TypeScript support, and comprehensive documentation.
-                </CardDescription>
-              </CardHeader>
-            </Card>
+            {FEATURES.map(({ icon: Icon, title, description, status }) => (
+              <Card key={title} className="transition-shadow hover:shadow-md">
+                <CardHeader>
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span
+                      className={
+                        status === "Works today"
+                          ? "rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400"
+                          : "rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs font-medium text-amber-700 dark:text-amber-400"
+                      }
+                    >
+                      {status}
+                    </span>
+                  </div>
+                  <CardTitle>{title}</CardTitle>
+                  <CardDescription className="leading-relaxed">{description}</CardDescription>
+                </CardHeader>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Architecture Section */}
-      <section className="py-20 md:py-32 bg-muted/30">
+      <section id="architecture" className="scroll-mt-20 py-20 md:py-28 bg-muted/30">
         <div className="container">
           <div className="mx-auto max-w-2xl text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4 text-balance">Simple Architecture</h2>
@@ -166,12 +177,12 @@ export default function HomePage() {
       </section>
 
       {/* Demo Apps Section */}
-      <section className="py-20 md:py-32">
+      <section id="demos" className="scroll-mt-20 py-20 md:py-28">
         <div className="container">
           <div className="mx-auto max-w-2xl text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4 text-balance">Explore Demo Apps</h2>
             <p className="text-lg text-muted-foreground text-balance">
-              See Buffet in action with three fully-functional micro-apps
+              Three demo sections running on the shared packages: sign in once and move between them
             </p>
           </div>
 
@@ -234,26 +245,30 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 md:py-32 bg-primary text-primary-foreground">
+      <section className="py-20 md:py-28 bg-primary text-primary-foreground">
         <div className="container">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl md:text-5xl font-bold mb-4 text-balance">Ready to get started?</h2>
-            <p className="text-lg mb-8 text-primary-foreground/90 text-balance">
-              Clone the repository and start building your microfront-end architecture today
+            <p className="text-lg mb-8 text-primary-foreground/80 text-balance">
+              Run the demo locally in a few minutes, then pick an issue and help build what&apos;s next.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Button size="lg" variant="secondary" asChild>
-                <a href="https://github.com/yourusername/buffet" target="_blank" rel="noopener noreferrer">
-                  <Code className="w-4 h-4 mr-2" />
-                  Get Started
-                </a>
+                <Link href="/docs">
+                  <BookOpen className="w-4 h-4 mr-2" />
+                  Read the docs
+                </Link>
               </Button>
               <Button
                 size="lg"
                 variant="outline"
-                className="bg-transparent border-primary-foreground/20 hover:bg-primary-foreground/10"
+                className="bg-transparent text-primary-foreground border-primary-foreground/25 hover:bg-primary-foreground/10 hover:text-primary-foreground"
+                asChild
               >
-                Read Documentation
+                <a href={BUFFET_LINKS.goodFirstIssues} target="_blank" rel="noopener noreferrer">
+                  <Github className="w-4 h-4 mr-2" />
+                  Good first issues
+                </a>
               </Button>
             </div>
           </div>
@@ -263,5 +278,3 @@ export default function HomePage() {
   )
 }
 
-// Missing import
-import { ShoppingBag, FileText } from "lucide-react"
