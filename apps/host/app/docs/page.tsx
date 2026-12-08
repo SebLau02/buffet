@@ -109,10 +109,10 @@ export default function DocsPage() {
                 with any email and password to see shared sign-in and state across the Dashboard, Shop and Blog.
               </p>
               <Code>{`npm run dev             # build the shared packages, then start the host on :3000
-npm run build           # production build (builds the packages first)
-npm start               # serve the production build
-npm run build:packages  # build only the shared packages
-npm run typecheck       # type-check every package`}</Code>
+npm run build           # build everything with Turborepo (cached: unchanged packages are skipped)
+npm start               # serve the host's production build
+npm run typecheck       # type-check every package and the host
+npx turbo run build --filter=host  # build one app and what it depends on`}</Code>
             </Section>
 
             <Section id="how-it-works" title="How it works">
@@ -120,7 +120,8 @@ npm run typecheck       # type-check every package`}</Code>
               <ul className="list-disc space-y-2 pl-5 text-muted-foreground">
                 <li>
                   <span className="font-medium text-foreground">The host</span> is a Next.js app that owns the URL, the
-                  shell and the providers for sign-in, state and routing. In this repo it&apos;s the root app.
+                  shell and the providers for sign-in, state and routing. In this repo it lives in{" "}
+                  <span className={ic}>apps/host</span>.
                 </li>
                 <li>
                   <span className="font-medium text-foreground">Shared packages</span> in <span className={ic}>packages/</span>{" "}

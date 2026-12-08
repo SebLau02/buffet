@@ -2,44 +2,18 @@
   "name": "buffet",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "npm@11.6.2",
   "workspaces": [
+    "apps/host",
     "packages/*"
   ],
   "scripts": {
-    "build:packages": "npm run build -w @buffet/shared-types -w @buffet/shared-utils -w @buffet/core -w @buffet/shared-ui",
-    "predev": "npm run build:packages",
-    "dev": "next dev",
-    "prebuild": "npm run build:packages",
-    "build": "next build",
-    "start": "next start",
-    "typecheck": "npm run typecheck --workspaces --if-present"
-  },
-  "dependencies": {
-    "@buffet/core": "*",
-    "@buffet/shared-ui": "*",
-    "@buffet/shared-utils": "*",
-    "@radix-ui/react-label": "^2.1.20",
-    "@radix-ui/react-slot": "^1.5.3",
-    "@radix-ui/react-tabs": "^1.2.4",
-    "@vercel/analytics": "latest",
-    "class-variance-authority": "^0.7.1",
-    "cn": "^0.5.2",
-    "geist": "latest",
-    "lucide-react": "^1.88.0",
-    "next": "^16.5.1",
-    "radix-ui": "^1.8.4",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "recharts": "latest"
+    "dev": "turbo run dev --filter=host",
+    "build": "turbo run build",
+    "start": "npm run start -w host",
+    "typecheck": "turbo run typecheck"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^22",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
-    "postcss": "^8.5.34",
-    "tailwindcss": "^4.3.5",
-    "tw-animate-css": "^1.4.0",
-    "typescript": "^5"
+    "turbo": "^2.11.14"
   }
 }

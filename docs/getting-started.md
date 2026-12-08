@@ -134,12 +134,11 @@ npx create-next-app@latest . --typescript --tailwind --app
 ### Building for Production
 
 ```bash
-# Build all applications
+# Build everything (Turborepo skips anything unchanged)
 npm run build
 
-# Build specific app
-npm run build:host
-npm run build:dashboard
+# Build one workspace and what it depends on
+npx turbo run build --filter=host
 ```
 
 ## Testing

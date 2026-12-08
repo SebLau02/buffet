@@ -3,7 +3,7 @@
  * Central configuration for the microfront-end architecture
  */
 
-import type { BuffetConfig } from "./packages/buffet-core/src/types"
+import type { BuffetConfig } from "@buffet/core"
 
 const config: BuffetConfig = {
   remotes: {

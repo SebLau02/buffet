@@ -90,25 +90,27 @@ Open http://localhost:3000. `npm run dev` builds the shared packages first, then
 
 ### Project status
 
-What works today is a **single Next.js host** (the root of this repo) that uses the shared packages: shared auth, shared state, routing helpers and a shared app shell. The Dashboard, Shop and Blog sections are pages in that host.
+What works today is a **single Next.js host** (`apps/host`) that uses the shared packages: shared auth, shared state, routing helpers and a shared app shell. The Dashboard, Shop and Blog sections are pages in that host.
 
-The **independently deployed remotes** in `apps/` are scaffolding: each has a `package.json` but no code yet. Turning one into a real remote that the host loads at runtime is the most useful contribution right now; see the [open issues](https://github.com/kadharmfn/buffet/issues).
+The **independently deployed remotes** (`apps/dashboard`, `apps/shop`, `apps/blog`) are scaffolding: each has a `package.json` but no code yet, so they aren't in the workspaces until they do. Turning one into a real remote that the host loads at runtime is the most useful contribution right now; see the [open issues](https://github.com/kadharmfn/buffet/issues).
 
 ### Project Structure
 
 ```
 buffet/
-├── app/                   # The demo host (Next.js App Router): dashboard, shop, blog, login
-├── components/            # UI components used by the host
-├── packages/              # Shared packages, linked with npm workspaces
+├── apps/
+│   ├── host/              # The demo host (Next.js App Router): dashboard, shop, blog, login, docs
+│   │   └── buffet.config.ts   # Remote app configuration
+│   └── dashboard/, shop/, blog/   # Scaffolding for independently deployed remotes (no code yet)
+├── packages/              # Shared packages
 │   ├── buffet-core/       # Remote loading, shared state, routing, auth, monitoring
 │   ├── shared-ui/         # App shell, navigation, user menu, theme
 │   ├── shared-utils/      # API, formatting and validation helpers
 │   └── shared-types/      # TypeScript definitions
-├── apps/                  # Scaffolding for independently deployed remotes (no code yet)
 ├── docs/                  # Documentation
 ├── tools/cli/             # CLI (work in progress)
-└── buffet.config.ts       # Remote app configuration
+├── package.json           # npm workspaces, Turborepo and repo-wide scripts only
+└── turbo.json             # Task graph and caching
 ```
 
 ---
@@ -240,10 +242,10 @@ export default {
 
 ```bash
 npm run dev             # build the shared packages, then start the host on :3000
-npm run build           # production build (builds the packages first)
-npm start               # serve the production build
-npm run build:packages  # build only the shared packages
-npm run typecheck       # type-check every package
+npm run build           # build everything with Turborepo (cached: unchanged packages are skipped)
+npm start               # serve the host's production build
+npm run typecheck       # type-check every package and the host
+npx turbo run build --filter=@buffet/core   # build one package and what it depends on
 ```
 
 A `buffet` CLI for scaffolding micro-apps is in progress in `tools/cli` and isn't published yet.
