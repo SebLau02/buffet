@@ -108,11 +108,11 @@ export default function DocsPage() {
                 shared packages first, then starts the host. Sign in on <Link href="/login" className="text-primary hover:underline">/login</Link>{" "}
                 with any email and password to see shared sign-in and state across the Dashboard, Shop and Blog.
               </p>
-              <Code>{`npm run dev             # build the shared packages, then start the host on :3000
-npm run build           # build everything with Turborepo (cached: unchanged packages are skipped)
-npm start               # serve the host's production build
-npm run typecheck       # type-check every package and the host
-npx turbo run build --filter=host  # build one app and what it depends on`}</Code>
+              <Code>{`npm run dev        # start the host on :3000 (builds packages first)
+npm run build      # build everything; unchanged parts come from cache
+npm start          # serve the production build
+npm run typecheck  # type-check every package and the host
+npx turbo run build --filter=host   # one app and its packages`}</Code>
             </Section>
 
             <Section id="how-it-works" title="How it works">

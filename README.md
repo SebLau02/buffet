@@ -241,11 +241,11 @@ export default {
 ## 🛠️ Commands
 
 ```bash
-npm run dev             # build the shared packages, then start the host on :3000
-npm run build           # build everything with Turborepo (cached: unchanged packages are skipped)
-npm start               # serve the host's production build
-npm run typecheck       # type-check every package and the host
-npx turbo run build --filter=@buffet/core   # build one package and what it depends on
+npm run dev        # start the host on :3000 (builds packages first)
+npm run build      # build everything; unchanged parts come from cache
+npm start          # serve the production build
+npm run typecheck  # type-check every package and the host
+npx turbo run build --filter=@buffet/core   # one package and its dependencies
 ```
 
 A `buffet` CLI for scaffolding micro-apps is in progress in `tools/cli` and isn't published yet.
