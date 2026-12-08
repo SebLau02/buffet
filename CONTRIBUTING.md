@@ -25,15 +25,22 @@ By participating in this project, you agree to abide by our Code of Conduct. Ple
 3. Describe the feature and its use case
 4. Explain why it would be valuable
 
+### Claiming an issue
+
+**Comment on the issue first, and wait until it's assigned to you before opening a pull request.** That way two people don't build the same thing, and newcomers get a fair chance at the issues labelled `good first issue`.
+
+- If you're assigned and plans change, just say so on the issue so someone else can pick it up.
+- If there's no activity on an assigned issue for two weeks, it may be reassigned.
+- Pull requests for issues that aren't assigned to you may be closed, even if the change is good.
+- Typo and small docs fixes don't need an issue; open a pull request directly.
+
 ### Pull Requests
 
-1. Fork the repository
-2. Create a feature branch from `main`
-3. Make your changes
-4. Write/update tests
-5. Update documentation
-6. Ensure all tests pass
-7. Submit a pull request
+1. Comment on the issue and wait until it's assigned to you (see above)
+2. Fork the repository and create a feature branch from `main`
+3. Make your changes, and update the docs if behaviour changes
+4. Check that `npm run build` and `npm run typecheck` pass
+5. Open a pull request that links the issue (for example `Closes #12`)
 
 ### Development Setup
 
