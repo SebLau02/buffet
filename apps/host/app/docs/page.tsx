@@ -92,6 +92,10 @@ export default function DocsPage() {
                 <a href="https://kadhar.dev/blog/micro-frontends-host-remotes-shared-packages" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                   host, remotes and shared packages
                 </a>
+                , see how this repo is built in{" "}
+                <a href="https://kadhar.dev/blog/micro-frontends-monorepo-turborepo" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  setting up the monorepo
+                </a>
                 , or{" "}
                 <a href="https://kadhar.dev/newsletter" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                   get new chapters by email
