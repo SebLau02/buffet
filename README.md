@@ -35,6 +35,7 @@ Buffet is the running example in **Micro-Frontends with Next.js**, a free book b
 
 1. [When micro-frontends are worth it (and when they're not)](https://kadhar.dev/blog/when-micro-frontends-are-worth-it)
 2. [Host, remotes and shared packages: the anatomy of a micro-frontend app](https://kadhar.dev/blog/micro-frontends-host-remotes-shared-packages)
+3. [Setting up the monorepo with npm workspaces and Turborepo](https://kadhar.dev/blog/micro-frontends-monorepo-turborepo)
 
 New chapters by email: [kadhar.dev/newsletter](https://kadhar.dev/newsletter)
 
@@ -241,11 +242,11 @@ export default {
 ## 🛠️ Commands
 
 ```bash
-npm run dev             # build the shared packages, then start the host on :3000
-npm run build           # build everything with Turborepo (cached: unchanged packages are skipped)
-npm start               # serve the host's production build
-npm run typecheck       # type-check every package and the host
-npx turbo run build --filter=@buffet/core   # build one package and what it depends on
+npm run dev        # start the host on :3000 (builds packages first)
+npm run build      # build everything; unchanged parts come from cache
+npm start          # serve the production build
+npm run typecheck  # type-check every package and the host
+npx turbo run build --filter=@buffet/core   # one package and its dependencies
 ```
 
 A `buffet` CLI for scaffolding micro-apps is in progress in `tools/cli` and isn't published yet.
