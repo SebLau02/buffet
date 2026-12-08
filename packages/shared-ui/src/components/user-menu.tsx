@@ -21,13 +21,53 @@ export function UserMenu() {
   const { theme, setTheme } = useTheme()
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const dropdownRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!open) return
+
+    const getMenuItems = () =>
+      Array.from(
+        dropdownRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"], [role="menuitemradio"]') ?? [],
+      ).filter((el) => !el.hasAttribute("disabled"))
+
+    getMenuItems()[0]?.focus()
+
     const onClick = (event: MouseEvent) => {
       if (!menuRef.current?.contains(event.target as Node)) setOpen(false)
     }
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false)
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault()
+        setOpen(false)
+        triggerRef.current?.focus()
+        return
+      }
+
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp" && event.key !== "Home" && event.key !== "End") {
+        return
+      }
+
+      const items = getMenuItems()
+      if (items.length === 0) return
+
+      event.preventDefault()
+      const currentIndex = items.indexOf(document.activeElement as HTMLElement)
+
+      if (event.key === "Home") {
+        items[0].focus()
+      } else if (event.key === "End") {
+        items[items.length - 1].focus()
+      } else if (event.key === "ArrowDown") {
+        const nextIndex = currentIndex === -1 ? 0 : (currentIndex + 1) % items.length
+        items[nextIndex].focus()
+      } else if (event.key === "ArrowUp") {
+        const prevIndex = currentIndex <= 0 ? items.length - 1 : currentIndex - 1
+        items[prevIndex].focus()
+      }
+    }
+
     document.addEventListener("mousedown", onClick)
     document.addEventListener("keydown", onKey)
     return () => {
@@ -52,6 +92,7 @@ export function UserMenu() {
   return (
     <div ref={menuRef} className="relative">
       <button
+        ref={triggerRef}
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
@@ -68,7 +109,11 @@ export function UserMenu() {
       </button>
 
       {open && (
-        <div role="menu" className="absolute right-0 z-50 mt-2 w-56 rounded-lg border bg-background p-1 shadow-lg">
+        <div
+          ref={dropdownRef}
+          role="menu"
+          className="absolute right-0 z-50 mt-2 w-56 rounded-lg border bg-background p-1 shadow-lg"
+        >
           <div className="px-2 py-1.5">
             <p className="text-sm font-medium">{user.name}</p>
             <p className="text-xs text-muted-foreground">{user.email}</p>
