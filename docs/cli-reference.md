@@ -6,15 +6,15 @@ The Buffet CLI provides commands to manage your microfront-end architecture.
 
 The CLI is included in the Buffet monorepo. To use it globally:
 
-\`\`\`bash
+```bash
 npm install -g @buffet/cli
-\`\`\`
+```
 
 Or use it directly with npx:
 
-\`\`\`bash
+```bash
 npx buffet <command>
-\`\`\`
+```
 
 ## Commands
 
@@ -22,9 +22,9 @@ npx buffet <command>
 
 Create a new micro-app.
 
-\`\`\`bash
+```bash
 buffet create <name> [options]
-\`\`\`
+```
 
 **Arguments:**
 - `name` - Name of the micro-app
@@ -35,7 +35,7 @@ buffet create <name> [options]
 
 **Examples:**
 
-\`\`\`bash
+```bash
 # Create a basic app
 buffet create my-app
 
@@ -44,15 +44,15 @@ buffet create analytics --template dashboard --port 3004
 
 # Create a shop app
 buffet create store --template shop --port 3005
-\`\`\`
+```
 
 ### add-remote
 
 Add a remote app to the host configuration.
 
-\`\`\`bash
+```bash
 buffet add-remote <name> --url <url> [options]
-\`\`\`
+```
 
 **Arguments:**
 - `name` - Name of the remote app
@@ -64,28 +64,28 @@ buffet add-remote <name> --url <url> [options]
 
 **Examples:**
 
-\`\`\`bash
+```bash
 # Add a remote app
 buffet add-remote analytics --url http://localhost:3004
 
 # Add with custom scope and module
 buffet add-remote store --url http://localhost:3005 --scope shop --module ./Store
-\`\`\`
+```
 
 ### dev
 
 Start applications in development mode.
 
-\`\`\`bash
+```bash
 buffet dev [options]
-\`\`\`
+```
 
 **Options:**
 - `-a, --app <app>` - Start specific app only
 
 **Examples:**
 
-\`\`\`bash
+```bash
 # Start all apps
 buffet dev
 
@@ -94,22 +94,22 @@ buffet dev --app host
 
 # Start only the dashboard
 buffet dev --app dashboard
-\`\`\`
+```
 
 ### build
 
 Build applications for production.
 
-\`\`\`bash
+```bash
 buffet build [options]
-\`\`\`
+```
 
 **Options:**
 - `-a, --app <app>` - Build specific app only
 
 **Examples:**
 
-\`\`\`bash
+```bash
 # Build all apps
 buffet build
 
@@ -118,7 +118,7 @@ buffet build --app host
 
 # Build only the shop
 buffet build --app shop
-\`\`\`
+```
 
 ## Configuration
 
@@ -131,7 +131,7 @@ The CLI reads from `buffet.config.ts` in the project root. This file defines:
 
 Example configuration:
 
-\`\`\`typescript
+```typescript
 import type { BuffetConfig } from "@buffet/core"
 
 const config: BuffetConfig = {
@@ -150,7 +150,7 @@ const config: BuffetConfig = {
 }
 
 export default config
-\`\`\`
+```
 
 ## Environment Variables
 
@@ -165,45 +165,45 @@ The CLI respects the following environment variables:
 
 If you get "command not found", ensure the CLI is installed:
 
-\`\`\`bash
+```bash
 npm install -g @buffet/cli
-\`\`\`
+```
 
 Or use npx:
 
-\`\`\`bash
+```bash
 npx buffet --version
-\`\`\`
+```
 
 ### Permission denied
 
 On Unix systems, you may need to make the CLI executable:
 
-\`\`\`bash
+```bash
 chmod +x node_modules/@buffet/cli/dist/index.js
-\`\`\`
+```
 
 ### Port already in use
 
 If a port is already in use, specify a different port:
 
-\`\`\`bash
+```bash
 buffet create my-app --port 3010
-\`\`\`
+```
 
 ## Getting Help
 
 For more information on any command:
 
-\`\`\`bash
+```bash
 buffet --help
 buffet create --help
 buffet add-remote --help
-\`\`\`
+```
 
 ## Related Documentation
 
 - [Getting Started](./getting-started.md)
 - [Architecture Guide](./architecture.md)
 - [API Reference](./api-reference.md)
-\`\`\`
+```

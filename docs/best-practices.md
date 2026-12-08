@@ -7,16 +7,16 @@ Guidelines for building robust microfront-end applications with Buffet.
 ### Keep Remotes Independent
 
 **Do:**
-\`\`\`typescript
+```typescript
 // Remote app has its own state
 const [data, setData] = useState([])
-\`\`\`
+```
 
 **Don't:**
-\`\`\`typescript
+```typescript
 // Don't directly import from other remotes
 import { SomeComponent } from '../../shop/components'
-\`\`\`
+```
 
 ### Use Shared Packages Wisely
 
@@ -36,49 +36,49 @@ import { SomeComponent } from '../../shop/components'
 ### Shared State
 
 **Do:**
-\`\`\`typescript
+```typescript
 // Use for truly global state
 const [user, setUser] = useSharedState('user')
 const [theme, setTheme] = useSharedState('theme')
-\`\`\`
+```
 
 **Don't:**
-\`\`\`typescript
+```typescript
 // Don't use for app-specific state
 const [dashboardFilters, setFilters] = useSharedState('dashboardFilters')
-\`\`\`
+```
 
 ### Events
 
 **Do:**
-\`\`\`typescript
+```typescript
 // Emit meaningful events
 window.dispatchEvent(new CustomEvent('cart:updated', {
   detail: { items: cart }
 }))
-\`\`\`
+```
 
 **Don't:**
-\`\`\`typescript
+```typescript
 // Don't create event spaghetti
 window.dispatchEvent(new CustomEvent('random:event'))
-\`\`\`
+```
 
 ## Performance
 
 ### Code Splitting
 
 **Do:**
-\`\`\`typescript
+```typescript
 // Lazy load heavy components
 const HeavyChart = lazy(() => import('./heavy-chart'))
-\`\`\`
+```
 
 **Don't:**
-\`\`\`typescript
+```typescript
 // Don't import everything upfront
 import { Everything } from 'heavy-library'
-\`\`\`
+```
 
 ### Bundle Size
 
@@ -89,35 +89,35 @@ import { Everything } from 'heavy-library'
 
 ### Caching
 
-\`\`\`typescript
+```typescript
 // Cache remote manifests
 const manifest = await fetch('/manifest.json', {
   cache: 'force-cache'
 })
-\`\`\`
+```
 
 ## Error Handling
 
 ### Graceful Degradation
 
 **Do:**
-\`\`\`typescript
+```typescript
 <RemoteAppBoundary name="dashboard">
   <Suspense fallback={<Loading />}>
     <DashboardApp />
   </Suspense>
 </RemoteAppBoundary>
-\`\`\`
+```
 
 **Don't:**
-\`\`\`typescript
+```typescript
 // Don't let one app crash everything
 <DashboardApp /> // No error boundary
-\`\`\`
+```
 
 ### User Feedback
 
-\`\`\`typescript
+```typescript
 if (error) {
   return (
     <div>
@@ -126,7 +126,7 @@ if (error) {
     </div>
   )
 }
-\`\`\`
+```
 
 ## Testing
 
@@ -134,20 +134,20 @@ if (error) {
 
 Test components in isolation:
 
-\`\`\`typescript
+```typescript
 describe('ProductCard', () => {
   it('renders product info', () => {
     render(<ProductCard product={mockProduct} />)
     expect(screen.getByText('Product Name')).toBeInTheDocument()
   })
 })
-\`\`\`
+```
 
 ### Integration Tests
 
 Test cross-app interactions:
 
-\`\`\`typescript
+```typescript
 describe('Cart Integration', () => {
   it('updates cart across apps', async () => {
     // Add item in shop
@@ -157,13 +157,13 @@ describe('Cart Integration', () => {
     expect(getCartCount()).toBe(1)
   })
 })
-\`\`\`
+```
 
 ### E2E Tests
 
 Test complete user flows:
 
-\`\`\`typescript
+```typescript
 test('complete purchase flow', async ({ page }) => {
   await page.goto('/shop')
   await page.click('[data-testid="add-to-cart"]')
@@ -172,16 +172,16 @@ test('complete purchase flow', async ({ page }) => {
   await page.click('[data-testid="complete-order"]')
   expect(page.url()).toContain('/success')
 })
-\`\`\`
+```
 
 ## Deployment
 
 ### Environment Variables
 
-\`\`\`env
+```env
 # Use different URLs per environment
 NEXT_PUBLIC_DASHBOARD_URL=https://dashboard.prod.example.com
-\`\`\`
+```
 
 ### Versioning
 
@@ -201,32 +201,32 @@ Use semantic versioning:
 
 ### Authentication
 
-\`\`\`typescript
+```typescript
 // Validate tokens on every request
 const token = getAuthToken()
 if (!isValidToken(token)) {
   redirectToLogin()
 }
-\`\`\`
+```
 
 ### CORS
 
-\`\`\`typescript
+```typescript
 // Whitelist specific origins
 const allowedOrigins = [
   'https://app.example.com',
   'https://staging.example.com'
 ]
-\`\`\`
+```
 
 ### Content Security Policy
 
-\`\`\`typescript
+```typescript
 headers: {
   'Content-Security-Policy': 
     "default-src 'self'; script-src 'self' trusted-cdn.com"
 }
-\`\`\`
+```
 
 ## Monitoring
 
@@ -249,19 +249,19 @@ Set up alerts for:
 
 ### Logging
 
-\`\`\`typescript
+```typescript
 console.log('[Buffet]', {
   app: 'dashboard',
   action: 'loaded',
   duration: loadTime
 })
-\`\`\`
+```
 
 ## Documentation
 
 ### Code Comments
 
-\`\`\`typescript
+```typescript
 /**
  * Loads a remote application dynamically
  * @param config - Remote app configuration
@@ -270,13 +270,13 @@ console.log('[Buffet]', {
 export function loadRemoteApp(config: RemoteAppConfig) {
   // ...
 }
-\`\`\`
+```
 
 ### API Contracts
 
 Document shared interfaces:
 
-\`\`\`typescript
+```typescript
 /**
  * User object shared across all apps
  */
@@ -285,13 +285,13 @@ export interface User {
   email: string
   name: string
 }
-\`\`\`
+```
 
 ### Change Logs
 
 Maintain CHANGELOG.md:
 
-\`\`\`markdown
+```markdown
 ## [1.2.0] - 2025-01-15
 ### Added
 - New shop micro-app
@@ -299,7 +299,7 @@ Maintain CHANGELOG.md:
 - Updated authentication flow
 ### Fixed
 - Cart sync issue
-\`\`\`
+```
 
 ## Team Collaboration
 
@@ -332,4 +332,4 @@ For more information, see:
 - [Architecture Guide](./architecture.md)
 - [API Reference](./api-reference.md)
 - [Troubleshooting](./troubleshooting.md)
-\`\`\`
+```

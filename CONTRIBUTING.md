@@ -10,7 +10,7 @@ By participating in this project, you agree to abide by our Code of Conduct. Ple
 
 ### Reporting Bugs
 
-1. Check if the bug has already been reported in [Issues](https://github.com/yourusername/buffet/issues)
+1. Check if the bug has already been reported in [Issues](https://github.com/kadharmfn/buffet/issues)
 2. If not, create a new issue with:
    - Clear title and description
    - Steps to reproduce
@@ -37,9 +37,9 @@ By participating in this project, you agree to abide by our Code of Conduct. Ple
 
 ### Development Setup
 
-\`\`\`bash
+```bash
 # Clone your fork
-git clone https://github.com/yourusername/buffet.git
+git clone https://github.com/kadharmfn/buffet.git
 cd buffet
 
 # Install dependencies
@@ -50,7 +50,7 @@ npm run dev
 
 # Run tests
 npm test
-\`\`\`
+```
 
 ### Coding Standards
 
@@ -62,25 +62,25 @@ npm test
 
 ### Commit Message Format
 
-\`\`\`
+```
 type(scope): subject
 
 body
 
 footer
-\`\`\`
+```
 
 Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
 
 Example:
-\`\`\`
+```
 feat(core): add support for dynamic remote loading
 
 Implemented dynamic import mechanism for loading remote apps
 at runtime with fallback support.
 
 Closes #123
-\`\`\`
+```
 
 ## Questions?
 

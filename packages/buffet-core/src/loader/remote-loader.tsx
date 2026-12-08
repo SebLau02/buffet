@@ -10,14 +10,15 @@ import { RemoteAppBoundary } from "../components/remote-app-boundary"
 export function loadRemoteApp(config: RemoteAppConfig) {
   const RemoteComponent = lazy(async () => {
     try {
-      // In a real implementation, this would use Module Federation
-      // For now, we'll use Next.js dynamic imports
+      // Loads the remote's entry module from its own URL at runtime. A package can't fall back
+      // to the host's source files, so an unreachable remote surfaces as an error that
+      // RemoteAppBoundary renders.
       const module = await import(
         /* webpackIgnore: true */
         `${config.url}${config.module}`
-      ).catch(() => {
-        // Fallback to local development
-        return import(`@/${config.name}/app/page`)
+      ).catch((cause) => {
+        console.error(cause)
+        throw new Error(`Remote app "${config.name}" isn't reachable at ${config.url}${config.module}`)
       })
 
       return { default: module.default || module }

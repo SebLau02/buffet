@@ -1,6 +1,9 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+/* The shared packages use Tailwind classes too. */
+@source '../packages/*/src';
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
