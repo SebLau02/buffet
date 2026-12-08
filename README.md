@@ -91,9 +91,11 @@ Open http://localhost:3000. `npm run dev` builds the shared packages first, then
 
 ### Project status
 
-What works today is a **single Next.js host** (`apps/host`) that uses the shared packages: shared auth, shared state, routing helpers and a shared app shell. The Dashboard, Shop and Blog sections are pages in that host.
+The **host** (`apps/host`) is a Next.js app that uses the shared packages: shared auth, shared state, routing helpers and a shared app shell.
 
-The **independently deployed remotes** (`apps/dashboard`, `apps/shop`, `apps/blog`) are scaffolding: each has a `package.json` but no code yet, so they aren't in the workspaces until they do. Turning one into a real remote that the host loads at runtime is the most useful contribution right now; see the [open issues](https://github.com/kadharmfn/buffet/issues).
+The **Dashboard is a real remote** (`apps/dashboard`): it's built and deployed on its own, and the host loads it from its own URL at runtime. It uses the host's React and `@buffet/core` through a share scope, so it sees the same signed-in user. If it's down, only the dashboard area shows an error with "Try again"; the rest of the app keeps working. See [apps/dashboard/README.md](apps/dashboard/README.md).
+
+Shop and Blog are still pages inside the host, and `apps/shop` and `apps/blog` are scaffolding. Turning them into remotes the same way is a good contribution; see the [open issues](https://github.com/kadharmfn/buffet/issues).
 
 ### Project Structure
 
@@ -102,7 +104,8 @@ buffet/
 ├── apps/
 │   ├── host/              # The demo host (Next.js App Router): dashboard, shop, blog, login, docs
 │   │   └── buffet.config.ts   # Remote app configuration
-│   └── dashboard/, shop/, blog/   # Scaffolding for independently deployed remotes (no code yet)
+│   ├── dashboard/         # A remote: built on its own, loaded by the host at runtime
+│   └── shop/, blog/       # Scaffolding for future remotes (no code yet)
 ├── packages/              # Shared packages
 │   ├── buffet-core/       # Remote loading, shared state, routing, auth, monitoring
 │   ├── shared-ui/         # App shell, navigation, user menu, theme
@@ -120,17 +123,25 @@ buffet/
 
 ### 1. Dynamic Remote Loading
 
-Buffet uses Next.js dynamic imports to load remote applications on-demand:
+The host loads a remote's entry module from the remote's own URL when the page opens, with `import()`:
 
 ```typescript
 import { loadRemoteApp } from '@buffet/core'
 
-const DashboardApp = loadRemoteApp({
+const Dashboard = loadRemoteApp({
   name: 'dashboard',
-  url: process.env.DASHBOARD_URL,
-  fallback: <LoadingSpinner />
+  url: process.env.NEXT_PUBLIC_DASHBOARD_URL,  // where the remote is deployed
+  scope: 'dashboard',
+  module: './remote.js',                        // ES module with a component as its default export
+  styles: './remote.css',                       // optional stylesheet, loaded first
+  timeout: 5000,
+  retries: 2,
 })
+
+// <Dashboard /> renders a loading state, then the remote, inside an error boundary.
 ```
+
+React, react-dom and `@buffet/core` come from the host through a share scope, so there's one React on the page and the remote shares the host's sign-in and state.
 
 ### 2. Shared State Management
 

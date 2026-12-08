@@ -9,11 +9,13 @@ const config: BuffetConfig = {
   remotes: {
     dashboard: {
       name: "dashboard",
+      // Where the dashboard remote is deployed. `npm run dev` serves it on :3001.
       url: process.env.NEXT_PUBLIC_DASHBOARD_URL || "http://localhost:3001",
       scope: "dashboard",
-      module: "./App",
+      module: "./remote.js",
+      styles: "./remote.css",
       timeout: 5000,
-      retries: 3,
+      retries: 2,
     },
     shop: {
       name: "shop",

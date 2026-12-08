@@ -5,10 +5,11 @@
   "packageManager": "npm@11.6.2",
   "workspaces": [
     "apps/host",
+    "apps/dashboard",
     "packages/*"
   ],
   "scripts": {
-    "dev": "turbo run dev --filter=host",
+    "dev": "turbo run dev --filter=host --filter=dashboard",
     "build": "turbo run build",
     "start": "npm run start -w host",
     "typecheck": "turbo run typecheck"
