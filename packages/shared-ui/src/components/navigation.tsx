@@ -45,13 +45,20 @@ export function Navigation() {
       </nav>
 
       {/* Mobile Navigation Toggle */}
-      <button className="md:hidden p-2" onClick={() => setMobileOpen(!mobileOpen)}>
+      <button
+        type="button"
+        aria-label={mobileOpen ? "Close menu" : "Open menu"}
+        aria-expanded={mobileOpen}
+        aria-controls="mobile-nav-menu"
+        className="md:hidden p-2"
+        onClick={() => setMobileOpen(!mobileOpen)}
+      >
         {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
       </button>
 
       {/* Mobile Navigation Menu */}
       {mobileOpen && (
-        <div className="absolute top-16 left-0 right-0 bg-background border-b md:hidden">
+        <div id="mobile-nav-menu" className="absolute top-16 left-0 right-0 bg-background border-b md:hidden">
           <nav className="flex flex-col p-4 gap-2">
             {navItems.map((item) => {
               const Icon = item.icon
