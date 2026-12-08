@@ -1,6 +1,6 @@
 "use client"
 
-import { Home, LayoutDashboard, ShoppingBag, FileText, Menu, X } from "lucide-react"
+import { Home, LayoutDashboard, ShoppingBag, FileText, BookOpen, Menu, X } from "lucide-react"
 import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -11,6 +11,7 @@ const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/shop", label: "Shop", icon: ShoppingBag },
   { href: "/blog", label: "Blog", icon: FileText },
+  { href: "/docs", label: "Docs", icon: BookOpen },
 ]
 
 export function Navigation() {

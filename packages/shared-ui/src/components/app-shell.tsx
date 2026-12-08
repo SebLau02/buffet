@@ -5,6 +5,33 @@ import { Navigation } from "./navigation"
 import { UserMenu } from "./user-menu"
 import Image from "next/image"
 import Link from "next/link"
+import { BUFFET_LINKS } from "../links"
+
+const FOOTER_COLUMNS = [
+  {
+    title: "Product",
+    links: [
+      { label: "Features", href: "/#features" },
+      { label: "Docs", href: "/docs" },
+      { label: "Demo apps", href: "/#demos" },
+    ],
+  },
+  {
+    title: "Community",
+    links: [
+      { label: "GitHub", href: BUFFET_LINKS.repo },
+      { label: "Good first issues", href: BUFFET_LINKS.goodFirstIssues },
+      { label: "Contributing guide", href: BUFFET_LINKS.contributing },
+    ],
+  },
+  {
+    title: "Project",
+    links: [
+      { label: "Project status", href: "/docs#status" },
+      { label: "MIT License", href: BUFFET_LINKS.license },
+    ],
+  },
+]
 
 interface AppShellProps {
   children: ReactNode
@@ -43,66 +70,26 @@ export function AppShell({ children }: AppShellProps) {
                 A delightful microfront-end architecture framework for Next.js
               </p>
             </div>
-            <div>
-              <h3 className="font-semibold mb-3">Product</h3>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>
-                  <a href="#features" className="hover:text-foreground transition-colors">
-                    Features
-                  </a>
-                </li>
-                <li>
-                  <a href="#docs" className="hover:text-foreground transition-colors">
-                    Documentation
-                  </a>
-                </li>
-                <li>
-                  <a href="#examples" className="hover:text-foreground transition-colors">
-                    Examples
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-semibold mb-3">Resources</h3>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>
-                  <a href="#" className="hover:text-foreground transition-colors">
-                    GitHub
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-foreground transition-colors">
-                    Discord
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-foreground transition-colors">
-                    Twitter
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-semibold mb-3">Legal</h3>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>
-                  <a href="#" className="hover:text-foreground transition-colors">
-                    Privacy
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-foreground transition-colors">
-                    Terms
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-foreground transition-colors">
-                    License
-                  </a>
-                </li>
-              </ul>
-            </div>
+            {FOOTER_COLUMNS.map((column) => (
+              <div key={column.title}>
+                <h3 className="font-semibold mb-3">{column.title}</h3>
+                <ul className="space-y-2 text-sm text-muted-foreground">
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      {link.href.startsWith("http") ? (
+                        <a href={link.href} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link href={link.href} className="hover:text-foreground transition-colors">
+                          {link.label}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
           <div className="mt-8 pt-8 border-t text-center text-sm text-muted-foreground">
             <p>© {new Date().getFullYear()} Buffet. Open source under MIT License.</p>
