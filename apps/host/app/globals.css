@@ -2,7 +2,7 @@
 @import 'tw-animate-css';
 
 /* The shared packages use Tailwind classes too. */
-@source '../packages/*/src';
+@source '../../../packages/*/src';
 
 /* Tailwind v4's container no longer centres or pads by default. */
 @utility container {
