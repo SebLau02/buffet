@@ -84,9 +84,6 @@ Closes #123
 
 ## Questions?
 
-Feel free to ask questions in:
-- GitHub Discussions
-- Discord community
-- Twitter
+Open an [issue](https://github.com/kadharmfn/buffet/issues) with your question, or comment on the issue you're working on. No question is too small.
 
 Thank you for contributing! 🎉
