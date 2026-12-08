@@ -58,11 +58,11 @@ Run all applications simultaneously:
 npm run dev
 ```
 
-This starts:
+This builds the shared packages, then starts:
 - **Host** on http://localhost:3000
-- **Dashboard** on http://localhost:3001
-- **Shop** on http://localhost:3002
-- **Blog** on http://localhost:3003
+- **Dashboard remote** on http://localhost:3001 (rebuilds on change)
+
+Shop and Blog are pages inside the host for now.
 
 ### Start Individual Applications
 
@@ -70,17 +70,13 @@ You can also run applications separately:
 
 ```bash
 # Host application
-npm run dev:host
+npm run dev -w host
 
-# Dashboard micro-app
-npm run dev:dashboard
-
-# Shop micro-app
-npm run dev:shop
-
-# Blog micro-app
-npm run dev:blog
+# Dashboard remote
+npm run dev -w dashboard
 ```
+
+Stop the dashboard remote while the host is running and open /dashboard: only that area shows an error with "Try again", and the navigation and other pages keep working.
 
 ## Project Structure
 
@@ -117,19 +113,26 @@ buffet/
 2. **Edit shared code**: Changes in `packages/*` affect all apps
 3. **Hot reload**: All changes trigger automatic reload
 
-### Adding a New Micro-app
+### Adding a New Remote
 
-```bash
-# Create new app directory
-mkdir apps/my-app
-cd apps/my-app
+`apps/dashboard` is the template. A remote is a small package that builds one ES module whose default export is a React component.
 
-# Initialize Next.js app
-npx create-next-app@latest . --typescript --tailwind --app
+1. Copy `apps/dashboard` to `apps/my-app` and change `name` in its `package.json`.
+2. Add `"apps/my-app"` to the `workspaces` array in the root `package.json`, then run `npm install`.
+3. Put your component in `src/index.tsx`. Import React and `@buffet/core` normally: the build (`build.mjs`) reads them from the host's share scope instead of bundling them.
+4. Pick a free port in `serve.mjs` (`PORT`) and add the app to the root `dev` script's filters.
+5. Register it in `apps/host/buffet.config.ts` and render it from a host page:
 
-# Add to workspace
-# Update package.json workspaces array
+```typescript
+// buffet.config.ts
+myApp: { name: "my-app", url: process.env.NEXT_PUBLIC_MY_APP_URL || "http://localhost:3004",
+         scope: "my-app", module: "./remote.js", styles: "./remote.css" },
+
+// app/my-app/page.tsx
+const MyApp = loadRemoteApp(config.remotes.myApp)
 ```
+
+6. To deploy, create a Vercel project with Root Directory `apps/my-app` (its `vercel.json` serves `dist/` with CORS headers) and set `NEXT_PUBLIC_MY_APP_URL` on the host project.
 
 ### Building for Production
 
@@ -179,10 +182,10 @@ npm install
 
 ### Remote App Not Loading
 
-1. Ensure the remote app is running
-2. Check the URL in `.env.local`
-3. Check browser console for errors
-4. Verify CORS settings if using different domains
+1. Ensure the remote is running: `curl http://localhost:3001/remote.js`
+2. Check the remote's URL (`NEXT_PUBLIC_DASHBOARD_URL`). It's read when the host builds, so rebuild the host after changing it
+3. Check the browser console. "The host didn't share react" means the remote was loaded without `loadRemoteApp`
+4. A remote on another domain must send `Access-Control-Allow-Origin` (the dashboard's `serve.mjs` and `vercel.json` do)
 
 ## Next Steps
 

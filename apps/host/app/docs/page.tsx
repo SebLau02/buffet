@@ -133,8 +133,9 @@ npx turbo run build --filter=host   # one app and its packages`}</Code>
                 </li>
                 <li>
                   <span className="font-medium text-foreground">Remotes</span> are apps that can be built and deployed on
-                  their own, then loaded by the host at runtime. The folders in <span className={ic}>apps/</span> are
-                  scaffolding for these; today the Dashboard, Shop and Blog are pages inside the host.
+                  their own, then loaded by the host at runtime. The Dashboard is one: it lives in{" "}
+                  <span className={ic}>apps/dashboard</span>, and the host fetches it from its own URL when you open the
+                  page. Shop and Blog are still pages inside the host.
                 </li>
               </ul>
               <p className={p}>Wrap the host once with the providers, then use the hooks anywhere:</p>
@@ -176,9 +177,11 @@ export default function RootLayout({ children }) {
                   <span className={ic}>buffet:navigation</span> event so other apps can react.
                 </Api>
                 <Api name="loadRemoteApp(config)">
-                  Returns a component that loads a remote&apos;s entry module from{" "}
-                  <span className={ic}>config.url + config.module</span> at runtime, inside a loading state and an error
-                  boundary. Remotes are configured in <span className={ic}>buffet.config.ts</span>.
+                  Returns a component that loads a remote&apos;s entry module (<span className={ic}>config.module</span>{" "}
+                  under <span className={ic}>config.url</span>) and optional stylesheet at runtime, with a timeout and
+                  retries, inside a loading state and an error boundary. The remote gets the host&apos;s React and{" "}
+                  <span className={ic}>@buffet/core</span> through a share scope. Remotes are configured in{" "}
+                  <span className={ic}>buffet.config.ts</span>.
                 </Api>
                 <Api name="RemoteAppBoundary">
                   An error boundary for one app: if it crashes, the rest of the page keeps working and the user gets a retry
@@ -301,12 +304,12 @@ export default function RootLayout({ children }) {
                   {
                     title: "Works today",
                     tone: "text-emerald-700 dark:text-emerald-400",
-                    items: ["Shared sign-in (mock auth)", "Shared state and events", "Shared shell and theme", "Error boundaries per app", "Monorepo build"],
+                    items: ["Shared sign-in (mock auth)", "Shared state and events", "Shared shell and theme", "A runtime-loaded remote (Dashboard)", "Error boundaries with retry", "Monorepo build"],
                   },
                   {
                     title: "In progress",
                     tone: "text-amber-700 dark:text-amber-400",
-                    items: ["Remotes deployed separately and loaded at runtime", "Health checks and timings"],
+                    items: ["Shop and Blog as remotes", "Health checks and timings"],
                   },
                   {
                     title: "Planned",

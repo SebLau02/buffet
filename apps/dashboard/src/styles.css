@@ -1,0 +1,7 @@
+/*
+ * Only Tailwind's theme and utilities: the host already provides the base
+ * styles and the token values (light and dark), so the remote doesn't ship them again.
+ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source("./");
+@import "@buffet/shared-ui/theme.css";

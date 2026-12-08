@@ -7,7 +7,10 @@ export interface RemoteAppConfig {
   name: string
   url: string
   scope: string
+  /** Path of the remote's entry module, relative to url (for example "./remote.js"). */
   module: string
+  /** Optional stylesheet the remote ships, relative to url. Loaded before the remote renders. */
+  styles?: string
   fallback?: React.ReactNode
   timeout?: number
   retries?: number
