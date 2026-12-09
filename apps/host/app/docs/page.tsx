@@ -100,6 +100,10 @@ export default function DocsPage() {
                 <a href="https://kadhar.dev/blog/micro-frontends-load-remote-at-runtime" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                   loading a remote at runtime
                 </a>
+                , learn what to share between apps in{" "}
+                <a href="https://kadhar.dev/blog/micro-frontends-sharing-state" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  sharing state
+                </a>
                 , or{" "}
                 <a href="https://kadhar.dev/newsletter" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                   get new chapters by email

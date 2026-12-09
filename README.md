@@ -38,6 +38,7 @@ Buffet is the running example in **Micro-Frontends with Next.js**, a free book b
 2. [Host, remotes and shared packages: the anatomy of a micro-frontend app](https://kadhar.dev/blog/micro-frontends-host-remotes-shared-packages)
 3. [Setting up the monorepo with npm workspaces and Turborepo](https://kadhar.dev/blog/micro-frontends-monorepo-turborepo)
 4. [Loading a remote at runtime](https://kadhar.dev/blog/micro-frontends-load-remote-at-runtime)
+5. [Sharing state between micro-frontends](https://kadhar.dev/blog/micro-frontends-sharing-state)
 
 New chapters by email: [kadhar.dev/newsletter](https://kadhar.dev/newsletter)
 
