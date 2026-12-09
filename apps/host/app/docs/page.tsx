@@ -199,8 +199,11 @@ export default function RootLayout({ children }) {
                   button. Errors are reported as <span className={ic}>buffet:remote-error</span> events.
                 </Api>
                 <Api name="HealthCheck / PerformanceMonitor">
-                  Small components that poll each remote&apos;s <span className={ic}>/health</span> endpoint and record load
-                  timings. Early versions; see the status section.
+                  Small components that poll each remote&apos;s <span className={ic}>/health</span> endpoint with a{" "}
+                  <span className={ic}>HEAD</span> request and record load timings. A remote should respond with HTTP{" "}
+                  <span className={ic}>200</span> at <span className={ic}>/health</span> (for example returning{" "}
+                  <span className={ic}>{`{ status: "ok", app, version }`}</span> on <span className={ic}>GET</span> and{" "}
+                  <span className={ic}>200</span> on <span className={ic}>HEAD</span>).
                 </Api>
               </div>
             </Section>
