@@ -54,3 +54,20 @@ export interface PaginatedResponse<T = any> {
   pageSize: number
   hasMore: boolean
 }
+
+/** One line in the shop cart, as kept in shared state under "cart". */
+export interface CartItem {
+  id: number
+  name: string
+  price: number
+  quantity: number
+}
+
+/**
+ * What each shared state key holds: the contract between apps.
+ * Apps that read or write a key use these types, so changing a value's
+ * shape fails the type check in every app that depends on it.
+ */
+export interface SharedStateMap {
+  cart: CartItem[]
+}
