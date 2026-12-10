@@ -12,9 +12,14 @@
     "dev": "turbo run dev --filter=host --filter=dashboard",
     "build": "turbo run build",
     "start": "npm run start -w host",
-    "typecheck": "turbo run typecheck"
+    "typecheck": "turbo run typecheck",
+    "test": "vitest run"
   },
   "devDependencies": {
-    "turbo": "^2.11.14"
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "jsdom": "^26.1.0",
+    "turbo": "^2.11.14",
+    "vitest": "^4.1.12"
   }
 }

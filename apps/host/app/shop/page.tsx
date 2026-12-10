@@ -1,13 +1,14 @@
 "use client"
 
 import { AppShell } from "@buffet/shared-ui"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
-import { ShoppingCart, Search, Star } from "lucide-react"
+import { ShoppingCart, Search, Star, Trash2, X } from "lucide-react"
 import { useSharedState } from "@buffet/core"
+import type { SharedStateMap } from "@buffet/shared-types"
 import { formatCurrency } from "@buffet/shared-utils"
 import Image from "next/image"
 
@@ -72,7 +73,7 @@ const products = [
 // and `buffet:theme` keys.
 const CART_STORAGE_KEY = "buffet:cart"
 
-// A saved cart entry is a product plus the quantity in the cart.
+    // A saved cart entry is a product id plus the quantity in the cart.
 type CartItem = (typeof products)[0] & { quantity: number }
 
 function isCartItem(value: unknown): value is CartItem {
@@ -80,7 +81,8 @@ function isCartItem(value: unknown): value is CartItem {
     typeof value === "object" &&
     value !== null &&
     typeof (value as CartItem).id === "number" &&
-    typeof (value as CartItem).quantity === "number"
+    typeof (value as CartItem).quantity === "number" &&
+        Number.isInteger((value as CartItem).quantity) && (value as CartItem).quantity > 0
   )
 }
 
@@ -92,7 +94,7 @@ function loadStoredCart(): CartItem[] | null {
     if (!raw) return null
     const parsed: unknown = JSON.parse(raw)
     if (!Array.isArray(parsed)) return null
-    return parsed.filter(isCartItem)
+                return parsed.filter(isCartItem).flatMap((i)=>products.filter((x)=>x.id===i.id).map((p)=>({...p,quantity:i.quantity})))
   } catch {
     return null
   }
@@ -100,7 +102,7 @@ function loadStoredCart(): CartItem[] | null {
 
 export default function ShopPage() {
   const [searchQuery, setSearchQuery] = useState("")
-  const [cart, setCart] = useSharedState<any[]>("cart")
+  const [cart, setCart] = useSharedState<SharedStateMap["cart"]>("cart")
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
   const [cartLoaded, setCartLoaded] = useState(false)
 
@@ -117,11 +119,33 @@ export default function ShopPage() {
   useEffect(() => {
     if (!cartLoaded) return
     try {
-      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart ?? []))
+          window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify((cart ?? []).map((item) => ({ id: item.id, quantity: item.quantity }))))
     } catch {
       // Storage can be full or unavailable; the in-memory cart still works.
     }
   }, [cart, cartLoaded])
+  const [isCartOpen, setIsCartOpen] = useState(false)
+  const cartContainerRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!isCartOpen) return
+    const handlePointerDown = (event: MouseEvent) => {
+      if (cartContainerRef.current && !cartContainerRef.current.contains(event.target as Node)) {
+        setIsCartOpen(false)
+      }
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsCartOpen(false)
+      }
+    }
+    document.addEventListener("mousedown", handlePointerDown)
+    document.addEventListener("keydown", handleKeyDown)
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown)
+      document.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [isCartOpen])
 
   const categories = Array.from(new Set(products.map((p) => p.category)))
 
@@ -142,7 +166,14 @@ export default function ShopPage() {
     }
   }
 
-  const cartItemCount = (cart || []).reduce((sum, item) => sum + item.quantity, 0)
+  const removeFromCart = (productId: number) => {
+    const currentCart = cart || []
+    setCart(currentCart.filter((item) => item.id !== productId))
+  }
+
+  const cartItems = cart || []
+  const cartItemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0)
+  const cartTotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0)
 
   return (
     <AppShell>
@@ -153,10 +184,76 @@ export default function ShopPage() {
               <h1 className="text-4xl font-bold mb-2">Shop</h1>
               <p className="text-muted-foreground">Browse our collection of premium products</p>
             </div>
-            <Button variant="outline" className="gap-2 bg-transparent">
-              <ShoppingCart className="w-4 h-4" />
-              Cart ({cartItemCount})
-            </Button>
+            <div className="relative" ref={cartContainerRef}>
+              <Button
+                variant="outline"
+                className="gap-2 bg-transparent"
+                onClick={() => setIsCartOpen((open) => !open)}
+                aria-expanded={isCartOpen}
+                aria-haspopup="dialog"
+              >
+                <ShoppingCart className="w-4 h-4" />
+                Cart ({cartItemCount})
+              </Button>
+
+              {isCartOpen && (
+                <div
+                  role="dialog"
+                  aria-label="Shopping cart"
+                  className="absolute right-0 top-full z-50 mt-2 w-80 sm:w-96 rounded-lg border bg-popover text-popover-foreground shadow-lg"
+                >
+                  <div className="flex items-center justify-between border-b px-4 py-3">
+                    <h2 className="font-semibold">Cart ({cartItemCount})</h2>
+                    <Button
+                      variant="ghost"
+                      size="icon-xs"
+                      onClick={() => setIsCartOpen(false)}
+                      aria-label="Close cart"
+                    >
+                      <X className="w-4 h-4" />
+                    </Button>
+                  </div>
+
+                  {cartItems.length === 0 ? (
+                    <div className="px-4 py-8 text-center text-sm text-muted-foreground">
+                      Your cart is empty
+                    </div>
+                  ) : (
+                    <>
+                      <ul className="divide-y max-h-72 overflow-y-auto px-4">
+                        {cartItems.map((item) => (
+                          <li key={item.id} className="flex items-center justify-between gap-3 py-3">
+                            <div className="min-w-0 flex-1">
+                              <p className="truncate text-sm font-medium">{item.name}</p>
+                              <p className="text-xs text-muted-foreground">
+                                Qty: {item.quantity} · {formatCurrency(item.price)} each
+                              </p>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <span className="text-sm font-medium tabular-nums">
+                                {formatCurrency(item.price * item.quantity)}
+                              </span>
+                              <Button
+                                variant="ghost"
+                                size="icon-xs"
+                                onClick={() => removeFromCart(item.id)}
+                                aria-label={`Remove ${item.name} from cart`}
+                              >
+                                <Trash2 className="w-3.5 h-3.5 text-muted-foreground hover:text-destructive" />
+                              </Button>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="flex items-center justify-between border-t px-4 py-3 font-semibold">
+                        <span>Total</span>
+                        <span className="tabular-nums">{formatCurrency(cartTotal)}</span>
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Search and Filters */}

@@ -100,6 +100,10 @@ export default function DocsPage() {
                 <a href="https://kadhar.dev/blog/micro-frontends-load-remote-at-runtime" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                   loading a remote at runtime
                 </a>
+                , learn what to share between apps in{" "}
+                <a href="https://kadhar.dev/blog/micro-frontends-sharing-state" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  sharing state
+                </a>
                 , or{" "}
                 <a href="https://kadhar.dev/newsletter" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                   get new chapters by email
@@ -173,7 +177,10 @@ export default function RootLayout({ children }) {
                 <Api name="SharedStateProvider / useSharedState(key)">
                   Works like <span className={ic}>useState</span> but shared by every app under the provider:{" "}
                   <span className={ic}>const [cart, setCart] = useSharedState(&quot;cart&quot;)</span>. Each update is also
-                  broadcast as a <span className={ic}>buffet:state-change</span> event.
+                  broadcast as a <span className={ic}>buffet:state-change</span> event. The shape of each key is declared once in{" "}
+                  <span className={ic}>SharedStateMap</span> from <span className={ic}>@buffet/shared-types</span>, so the
+                  dashboard remote reads the Shop&apos;s cart with{" "}
+                  <span className={ic}>useSharedState&lt;SharedStateMap[&quot;cart&quot;]&gt;(&quot;cart&quot;)</span>.
                 </Api>
                 <Api name="BuffetRouterProvider / useBuffetRouter()">
                   <span className={ic}>push(path)</span>, <span className={ic}>replace(path)</span> and{" "}
@@ -192,8 +199,11 @@ export default function RootLayout({ children }) {
                   button. Errors are reported as <span className={ic}>buffet:remote-error</span> events.
                 </Api>
                 <Api name="HealthCheck / PerformanceMonitor">
-                  Small components that poll each remote&apos;s <span className={ic}>/health</span> endpoint and record load
-                  timings. Early versions; see the status section.
+                  Small components that poll each remote&apos;s <span className={ic}>/health</span> endpoint with a{" "}
+                  <span className={ic}>HEAD</span> request and record load timings. A remote should respond with HTTP{" "}
+                  <span className={ic}>200</span> at <span className={ic}>/health</span> (for example returning{" "}
+                  <span className={ic}>{`{ status: "ok", app, version }`}</span> on <span className={ic}>GET</span> and{" "}
+                  <span className={ic}>200</span> on <span className={ic}>HEAD</span>).
                 </Api>
               </div>
             </Section>

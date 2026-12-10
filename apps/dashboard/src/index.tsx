@@ -1,5 +1,6 @@
-import { useAuth } from "@buffet/core"
-import { TrendingUp, Users, DollarSign, ShoppingCart, ArrowUp, ArrowDown } from "lucide-react"
+import { useAuth, useBuffetRouter, useSharedState } from "@buffet/core"
+import type { SharedStateMap } from "@buffet/shared-types"
+import { TrendingUp, Users, DollarSign, ShoppingCart, ArrowUp, ArrowDown, ArrowRight } from "lucide-react"
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./card"
 
@@ -145,6 +146,8 @@ export default function Dashboard() {
         </Card>
       </div>
 
+      <CartSummary />
+
       {/* Recent Activity */}
       <Card>
         <CardHeader>
@@ -179,5 +182,62 @@ export default function Dashboard() {
         </CardContent>
       </Card>
     </>
+  )
+}
+
+/*
+ * The cart belongs to the Shop, which lives in the host. The dashboard only
+ * reads it from shared state: the same store, because @buffet/core comes from
+ * the host through the share scope. It navigates with the host's router, so
+ * the in-memory cart survives the trip.
+ */
+function CartSummary() {
+  const [cart] = useSharedState<SharedStateMap["cart"]>("cart")
+  const router = useBuffetRouter()
+  const items = cart ?? []
+  const count = items.reduce((sum, item) => sum + item.quantity, 0)
+  const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+  const money = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" })
+
+  return (
+    <Card className="mb-8">
+      <CardHeader className="flex-row items-start justify-between">
+        <div className="grid gap-2">
+          <CardTitle>Your cart</CardTitle>
+          <CardDescription>Shared with the Shop: it adds items, the dashboard reads them.</CardDescription>
+        </div>
+        <ShoppingCart className="w-4 h-4 text-muted-foreground" />
+      </CardHeader>
+      <CardContent>
+        {count === 0 ? (
+          <p className="text-sm text-muted-foreground">Your cart is empty.</p>
+        ) : (
+          <div className="space-y-2">
+            {items.map((item) => (
+              <div key={item.id} className="flex items-center justify-between gap-4 text-sm">
+                <span>
+                  {item.name} <span className="text-muted-foreground">× {item.quantity}</span>
+                </span>
+                <span className="tabular-nums">{money(item.price * item.quantity)}</span>
+              </div>
+            ))}
+            <div className="flex items-center justify-between gap-4 border-t pt-2 text-sm font-semibold">
+              <span>
+                {count} {count === 1 ? "item" : "items"}
+              </span>
+              <span className="tabular-nums">{money(total)}</span>
+            </div>
+          </div>
+        )}
+        <button
+          type="button"
+          onClick={() => router.push("/shop")}
+          className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+        >
+          {count === 0 ? "Browse the shop" : "Go to the shop"}
+          <ArrowRight className="w-4 h-4" />
+        </button>
+      </CardContent>
+    </Card>
   )
 }

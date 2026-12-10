@@ -6,8 +6,9 @@
   <p>Serve multiple independent applications together, harmoniously.</p>
   
   [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-  [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)](https://www.typescriptlang.org/)
-  [![Next.js](https://img.shields.io/badge/Next.js-15-black)](https://nextjs.org/)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue)](https://www.typescriptlang.org/)
+  [![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
+  [![React](https://img.shields.io/badge/React-19-61DAFB)](https://react.dev/)
 </div>
 
 ---
@@ -37,6 +38,7 @@ Buffet is the running example in **Micro-Frontends with Next.js**, a free book b
 2. [Host, remotes and shared packages: the anatomy of a micro-frontend app](https://kadhar.dev/blog/micro-frontends-host-remotes-shared-packages)
 3. [Setting up the monorepo with npm workspaces and Turborepo](https://kadhar.dev/blog/micro-frontends-monorepo-turborepo)
 4. [Loading a remote at runtime](https://kadhar.dev/blog/micro-frontends-load-remote-at-runtime)
+5. [Sharing state between micro-frontends](https://kadhar.dev/blog/micro-frontends-sharing-state)
 
 New chapters by email: [kadhar.dev/newsletter](https://kadhar.dev/newsletter)
 

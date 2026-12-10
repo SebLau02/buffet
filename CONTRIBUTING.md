@@ -29,6 +29,7 @@ By participating in this project, you agree to abide by our Code of Conduct. Ple
 
 **Comment on the issue first, and wait until it's assigned to you before opening a pull request.** That way two people don't build the same thing, and newcomers get a fair chance at the issues labelled `good first issue`.
 
+- Take one `good first issue` at a time. Once your pull request for it is merged, you're welcome to claim another.
 - If you're assigned and plans change, just say so on the issue so someone else can pick it up.
 - If there's no activity on an assigned issue for two weeks, it may be reassigned.
 - Pull requests for issues that aren't assigned to you may be closed, even if the change is good.
@@ -39,7 +40,7 @@ By participating in this project, you agree to abide by our Code of Conduct. Ple
 1. Comment on the issue and wait until it's assigned to you (see above)
 2. Fork the repository and create a feature branch from `main`
 3. Make your changes, and update the docs if behaviour changes
-4. Check that `npm run build` and `npm run typecheck` pass
+4. Check that `npm run build`, `npm run typecheck` and `npm test` pass
 5. Open a pull request that links the issue (for example `Closes #12`)
 
 ### Development Setup
