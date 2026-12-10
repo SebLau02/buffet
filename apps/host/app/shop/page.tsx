@@ -11,6 +11,7 @@ import { useSharedState } from "@buffet/core"
 import type { SharedStateMap } from "@buffet/shared-types"
 import { formatCurrency } from "@buffet/shared-utils"
 import Image from "next/image"
+import { CART_STORAGE_KEY, parseStoredCart, serializeCart } from "./cart-storage"
 
 const products = [
   {
@@ -69,37 +70,6 @@ const products = [
   },
 ]
 
-// localStorage key for the shop cart, matching the existing `buffet:user`
-// and `buffet:theme` keys.
-const CART_STORAGE_KEY = "buffet:cart"
-
-    // A saved cart entry is a product id plus the quantity in the cart.
-type CartItem = (typeof products)[0] & { quantity: number }
-
-function isCartItem(value: unknown): value is CartItem {
-  return (
-    typeof value === "object" &&
-    value !== null &&
-    typeof (value as CartItem).id === "number" &&
-    typeof (value as CartItem).quantity === "number" &&
-        Number.isInteger((value as CartItem).quantity) && (value as CartItem).quantity > 0
-  )
-}
-
-// Read the saved cart, or null when there is none or it is unusable.
-// Corrupt or tampered data is ignored so the shop keeps working.
-function loadStoredCart(): CartItem[] | null {
-  try {
-    const raw = window.localStorage.getItem(CART_STORAGE_KEY)
-    if (!raw) return null
-    const parsed: unknown = JSON.parse(raw)
-    if (!Array.isArray(parsed)) return null
-                return parsed.filter(isCartItem).flatMap((i)=>products.filter((x)=>x.id===i.id).map((p)=>({...p,quantity:i.quantity})))
-  } catch {
-    return null
-  }
-}
-
 export default function ShopPage() {
   const [searchQuery, setSearchQuery] = useState("")
   const [cart, setCart] = useSharedState<SharedStateMap["cart"]>("cart")
@@ -109,8 +79,12 @@ export default function ShopPage() {
   // Load the saved cart once, in an effect, so the server render and the
   // first client render match (localStorage only exists in the browser).
   useEffect(() => {
-    const storedCart = loadStoredCart()
-    if (storedCart) setCart(storedCart)
+    try {
+      const storedCart = parseStoredCart(window.localStorage.getItem(CART_STORAGE_KEY), products)
+      if (storedCart) setCart(storedCart)
+    } catch {
+      // Storage can be unavailable (for example in some private windows); start with an empty cart.
+    }
     setCartLoaded(true)
   }, [setCart])
 
@@ -119,11 +93,12 @@ export default function ShopPage() {
   useEffect(() => {
     if (!cartLoaded) return
     try {
-          window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify((cart ?? []).map((item) => ({ id: item.id, quantity: item.quantity }))))
+      window.localStorage.setItem(CART_STORAGE_KEY, serializeCart(cart ?? []))
     } catch {
       // Storage can be full or unavailable; the in-memory cart still works.
     }
   }, [cart, cartLoaded])
+
   const [isCartOpen, setIsCartOpen] = useState(false)
   const cartContainerRef = useRef<HTMLDivElement>(null)
 
@@ -160,6 +135,8 @@ export default function ShopPage() {
     const existingItem = currentCart.find((item) => item.id === product.id)
 
     if (existingItem) {
+      // Never more than are in stock, so a saved cart never needs trimming on reload.
+      if (existingItem.quantity >= product.stock) return
       setCart(currentCart.map((item) => (item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item)))
     } else {
       setCart([...currentCart, { ...product, quantity: 1 }])
