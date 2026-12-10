@@ -69,10 +69,61 @@ const products = [
   },
 ]
 
+// localStorage key for the shop cart, matching the existing `buffet:user`
+// and `buffet:theme` keys.
+const CART_STORAGE_KEY = "buffet:cart"
+
+    // A saved cart entry is a product id plus the quantity in the cart.
+type CartItem = (typeof products)[0] & { quantity: number }
+
+function isCartItem(value: unknown): value is CartItem {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    typeof (value as CartItem).id === "number" &&
+    typeof (value as CartItem).quantity === "number" &&
+        Number.isInteger((value as CartItem).quantity) && (value as CartItem).quantity > 0
+  )
+}
+
+// Read the saved cart, or null when there is none or it is unusable.
+// Corrupt or tampered data is ignored so the shop keeps working.
+function loadStoredCart(): CartItem[] | null {
+  try {
+    const raw = window.localStorage.getItem(CART_STORAGE_KEY)
+    if (!raw) return null
+    const parsed: unknown = JSON.parse(raw)
+    if (!Array.isArray(parsed)) return null
+                return parsed.filter(isCartItem).flatMap((i)=>products.filter((x)=>x.id===i.id).map((p)=>({...p,quantity:i.quantity})))
+  } catch {
+    return null
+  }
+}
+
 export default function ShopPage() {
   const [searchQuery, setSearchQuery] = useState("")
   const [cart, setCart] = useSharedState<SharedStateMap["cart"]>("cart")
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
+  const [cartLoaded, setCartLoaded] = useState(false)
+
+  // Load the saved cart once, in an effect, so the server render and the
+  // first client render match (localStorage only exists in the browser).
+  useEffect(() => {
+    const storedCart = loadStoredCart()
+    if (storedCart) setCart(storedCart)
+    setCartLoaded(true)
+  }, [setCart])
+
+  // Save the cart whenever it changes, but only after the saved cart has
+  // been loaded, so the initial empty cart does not wipe the stored one.
+  useEffect(() => {
+    if (!cartLoaded) return
+    try {
+          window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify((cart ?? []).map((item) => ({ id: item.id, quantity: item.quantity }))))
+    } catch {
+      // Storage can be full or unavailable; the in-memory cart still works.
+    }
+  }, [cart, cartLoaded])
   const [isCartOpen, setIsCartOpen] = useState(false)
   const cartContainerRef = useRef<HTMLDivElement>(null)
 
