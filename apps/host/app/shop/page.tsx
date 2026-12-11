@@ -1,7 +1,7 @@
 "use client"
 
 import { AppShell } from "@buffet/shared-ui"
-import { useEffect, useRef, useState } from "react"
+import { Suspense, useEffect, useRef, useState } from "react"
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -11,6 +11,7 @@ import { useSharedState } from "@buffet/core"
 import type { SharedStateMap } from "@buffet/shared-types"
 import { formatCurrency } from "@buffet/shared-utils"
 import Image from "next/image"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { CART_STORAGE_KEY, parseStoredCart, serializeCart } from "./cart-storage"
 
 const products = [
@@ -70,11 +71,22 @@ const products = [
   },
 ]
 
-export default function ShopPage() {
-  const [searchQuery, setSearchQuery] = useState("")
+interface ShopContentProps {
+  q?: string
+  category?: string
+  setParam?: (key: string, value: string) => void
+}
+
+function ShopContent({ q, category, setParam }: ShopContentProps) {
+  const [searchQuery, setSearchQuery] = useState(q ?? "")
   const [cart, setCart] = useSharedState<SharedStateMap["cart"]>("cart")
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
+  const selectedCategory = category ?? null
   const [cartLoaded, setCartLoaded] = useState(false)
+
+  // set searchQuery when q param changes (e.g., when navigating back/forward in the browser)
+  useEffect(() => {
+    setSearchQuery(q ?? "")
+  }, [q])
 
   // Load the saved cart once, in an effect, so the server render and the
   // first client render match (localStorage only exists in the browser).
@@ -240,7 +252,10 @@ export default function ShopPage() {
               <Input
                 placeholder="Search products..."
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value)
+                  setParam?.("q", e.target.value)
+                }}
                 className="pl-10"
               />
             </div>
@@ -248,7 +263,9 @@ export default function ShopPage() {
               <Button
                 variant={selectedCategory === null ? "default" : "outline"}
                 size="sm"
-                onClick={() => setSelectedCategory(null)}
+                onClick={() => {
+                  setParam?.("category", "")
+                }}
               >
                 All
               </Button>
@@ -257,7 +274,9 @@ export default function ShopPage() {
                   key={category}
                   variant={selectedCategory === category ? "default" : "outline"}
                   size="sm"
-                  onClick={() => setSelectedCategory(category)}
+                  onClick={() => {
+                    setParam?.("category", category)
+                  }}
                 >
                   {category}
                 </Button>
@@ -308,5 +327,33 @@ export default function ShopPage() {
         )}
       </div>
     </AppShell>
+  )
+}
+
+// The only part that reads the URL, so only this part sits under Suspense.
+function ShopWithParams() {
+  const router = useRouter()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+  const q = searchParams.get("q") ?? undefined
+  const category = searchParams.get("category") ?? undefined
+
+  const setParam = (key: string, value: string) => {
+    const params = new URLSearchParams(searchParams.toString())
+    if (value === "") params.delete(key)
+    else params.set(key, value)
+    const query = params.toString()
+    router.replace(`${pathname}${query ? `?${query}` : ""}`, { scroll: false })
+  }
+
+  return <ShopContent q={q} category={category} setParam={setParam} />
+}
+
+export default function ShopPage() {
+  return (
+    // The fallback is the shop without filters, so the products are in the first HTML.
+    <Suspense fallback={<ShopContent />}>
+      <ShopWithParams />
+    </Suspense>
   )
 }
